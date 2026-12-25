@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkGuard Local</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-name">LinkGuard</span>
+          <span class="brand-sub">URL Inspector</span>
+        </div>
+        <div class="mode-badge">Local-Only Mode: ON</div>
+      </header>
+
+      <section class="card scan-card">
+        <h2 class="card-title">Scan a URL</h2>
+        <textarea
+          id="url-input"
+          placeholder="Paste a URL here, e.g. https://example.com/?utm_source=x&id=123
+or a defanged link like hxxps://evil[.]com"
+          rows="3"
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+        <div class="input-actions">
+          <button id="scan-btn" type="button">Scan link</button>
+          <button id="clear-btn" type="button">Clear</button>
+        </div>
+        <p class="hint">URLs are scanned entirely in this tab — nothing is uploaded to a server.</p>
+      </section>
+
+      <section class="card result-card" id="result-card" style="display: none">
+        <h2 class="card-title">Result</h2>
+
+        <div class="source-badge" id="source-badge"></div>
+
+        <div class="risk-strip">
+          <div class="score" id="score">0 / 100</div>
+          <span class="severity" id="severity">Safe</span>
+        </div>
+
+        <div class="evidence">
+          <h3 class="evidence-title">Evidence</h3>
+          <div id="evidence-list"></div>
+        </div>
+
+        <div class="url-blocks">
+          <div class="url-row">
+            <label class="url-label">Cleaned URL</label>
+            <div class="url-value" id="cleaned-url"></div>
+          </div>
+          <div class="url-row">
+            <label class="url-label">Defanged (safe to share)</label>
+            <div class="url-row-inner">
+              <div class="url-value" id="defanged-url"></div>
+              <button id="copy-defanged" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="last-source" id="last-source"></div>
+      </section>
+
+      <section class="card empty-state" id="empty-state">
+        <p class="empty-text">Right-click a link or image to inspect/decode it here, or paste a URL above.</p>
+      </section>
+    </div>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

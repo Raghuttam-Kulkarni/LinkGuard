@@ -1,0 +1,167 @@
+/**
+ * LinkGuard Local — Manifest V3 service worker.
+ *
+ * Registers two right-click context menus:
+ *   1. "Inspect link with LinkGuard Local"  (contexts: ["link"])
+ *   2. "Decode QR with LinkGuard Local"     (contexts: ["image"])
+ *
+ * Scans URLs 100% locally via @linkguard/core, persists the last result to
+ * chrome.storage.local, and opens the extension popup (without navigating to
+ * the target link). QR images are decoded on an HTML5 canvas inside an
+ * offscreen document because service workers have no DOM/canvas access.
+ */
+
+import { scanURL, type ScanResult } from '@linkguard/core'
+
+// ---------------------------------------------------------------------------
+// Constants
+// ---------------------------------------------------------------------------
+
+const STORAGE_KEY = 'linkguard:lastResult'
+const OFFSCREEN_PATH = '/offscreen.html'
+
+const MENU_INSPECT_LINK = 'linkguard:inspect-link'
+const MENU_DECODE_QR = 'linkguard:decode-qr'
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+type ResultSource = 'link' | 'qr' | 'manual'
+
+interface LastResult {
+  source: ResultSource
+  input: string
+  result?: ScanResult
+  qrData?: string
+  timestamp: number
+}
+
+// ---------------------------------------------------------------------------
+// Offscreen document bridge (service worker <-> offscreen canvas)
+// ---------------------------------------------------------------------------
+
+/** Port to the live offscreen document, if one is open. */
+let offscreenPort: chrome.runtime.Port | null = null
+
+/** Image URL waiting to be decoded once the offscreen port connects. */
+let pendingQrImage: string | null = null
+
+/**
+ * Save the last inspected/decoded result to chrome.storage.local so the popup
+ * can render it without re-scanning.
+ */
+async function saveLastResult(payload: Omit<LastResult, 'timestamp'>): Promise<void> {
+  await chrome.storage.local.set({
+    [STORAGE_KEY]: { ...payload, timestamp: Date.now() },
+  })
+}
+
+/** Open (or focus) the extension popup without navigating the current tab. */
+async function openPopup(): Promise<void> {
+  try {
+    // Chrome 109+ / Edge equivalent. Opens the popup as a popup window.
+    await chrome.action.openPopup()
+  } catch {
+    // Fallback: open the popup page in its own tab (does not touch the
+    // page the user right-clicked on).
+    await chrome.tabs.create({ url: '/popup.html', active: true })
+  }
+}
+
+/** Wire up the runtime port used to stream QR decode results back. */
+function setupOffscreenPort(): void {
+  chrome.runtime.onConnect.addListener((port) => {
+    if (port.name !== 'linkguard-offscreen') return
+
+    offscreenPort = port
+
+    port.onMessage.addListener((msg: { type: string; data?: string; imageUrl?: string }) => {
+      if (msg.type === 'qr-decoded') {
+        void saveLastResult({
+          source: 'qr',
+          input: msg.imageUrl ?? '',
+          qrData: msg.data ?? null,
+        })
+      }
+    })
+
+    port.onDisconnect.addListener(() => {
+      offscreenPort = null
+    })
+
+    // If a QR decode was requested while the offscreen doc was starting up,
+    // send it now that the port is live.
+    if (pendingQrImage) {
+      void port.postMessage({ type: 'decode-qr', imageUrl: pendingQrImage })
+      pendingQrImage = null
+    }
+  })
+}
+
+/** Ensure an offscreen document exists for QR decoding. */
+async function ensureOffscreen(): Promise<void> {
+  if (offscreenPort) return
+  try {
+    await chrome.offscreen.createDocument({
+      url: OFFSCREEN_PATH,
+      reasons: ['DOM_SCRAPING'],
+      justification: 'Decode QR code image on an HTML5 canvas using jsqr',
+    })
+    // The offscreen document connects via runtime.connect as it loads.
+  } catch {
+    // An offscreen document already exists or offscreen is unavailable.
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Context menu registration
+// ---------------------------------------------------------------------------
+
+chrome.runtime.onInstalled.addListener(() => {
+  void chrome.contextMenus.removeAll(() => {
+    void chrome.contextMenus.create({
+      id: MENU_INSPECT_LINK,
+      title: 'Inspect link with LinkGuard Local',
+      contexts: ['link'],
+    })
+    void chrome.contextMenus.create({
+      id: MENU_DECODE_QR,
+      title: 'Decode QR with LinkGuard Local',
+      contexts: ['image'],
+    })
+  })
+  setupOffscreenPort()
+})
+
+// ---------------------------------------------------------------------------
+// Context menu click handler
+// ---------------------------------------------------------------------------
+
+chrome.contextMenus.onClicked.addListener(async (info) => {
+  if (info.menuItemId === MENU_INSPECT_LINK) {
+    const url = info.linkUrl
+    if (!url) return
+
+    const result = scanURL(url)
+    await saveLastResult({ source: 'link', input: url, result })
+    await openPopup()
+  } else if (info.menuItemId === MENU_DECODE_QR) {
+    const src = info.srcUrl
+    if (!src) return
+
+    // Persist a placeholder result immediately; the offscreen decoder fills
+    // in the qrData once decoding completes.
+    await saveLastResult({ source: 'qr', input: src })
+
+    await ensureOffscreen()
+    if (offscreenPort) {
+      void offscreenPort.postMessage({ type: 'decode-qr', imageUrl: src })
+    } else {
+      // Offscreen document is still starting up; queue the request.
+      pendingQrImage = src
+    }
+
+    await openPopup()
+  }
+})

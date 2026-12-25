@@ -5,6 +5,7 @@
   "scripts": {
     "test:core": "npm run test --workspace=packages/core",
     "build:core": "npm run build --workspace=packages/core",
+    "build:extension": "npm run build --workspace=apps/extension",
     "dev:web": "npm run dev --workspace=apps/web",
     "build:all": "npm run build --workspaces --if-present"
   }

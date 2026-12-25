@@ -1,0 +1,20 @@
+{
+  "name": "@linkguard/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LinkGuard Local — Manifest V3 extension for Microsoft Edge and Chrome. Inspect links and decode QR codes entirely on-device.",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@linkguard/core": "file:../../packages/core",
+    "jsqr": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.291",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.0"
+  }
+}
