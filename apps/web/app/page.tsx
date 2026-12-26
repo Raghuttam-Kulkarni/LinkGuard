@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { scanURL, type ScanResult } from '@linkguard/core';
 import { AnatomyChips } from '@/components/AnatomyChips';
 import { EvidenceCards } from '@/components/EvidenceCards';
+import { FaultyLinkReport } from '@/components/FaultyLinkReport';
 import { DnsLookup } from '@/components/DnsLookup';
 import { Header } from '@/components/Header';
 import { QrDecoder } from '@/components/QrDecoder';
@@ -78,6 +79,7 @@ export default function Page() {
                 <div className="theme-raised mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border text-2xl text-blue-400">⌕</div>
                 <p className="text-sm font-medium text-slate-300">Scan a URL or decode a QR code above to see the risk breakdown.</p>
                 <p className="mt-1 max-w-sm text-xs text-slate-500">Your input stays in this browser. No URL is uploaded for analysis.</p>
+                <div className="mt-4"><FaultyLinkReport result={null} /></div>
               </div>
             ) : (
               <div className="space-y-6 p-4 sm:p-5">
@@ -110,6 +112,7 @@ export default function Page() {
                 <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
                   <button onClick={() => void navigator.clipboard?.writeText(result.refanged)} className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition">Copy Safe Defanged Link</button>
                   <SafeReport result={result} />
+                  <FaultyLinkReport result={result} />
                   <span className="ml-auto text-[10px] text-slate-500">Report and history remain on this device.</span>
                 </div>
               </div>
