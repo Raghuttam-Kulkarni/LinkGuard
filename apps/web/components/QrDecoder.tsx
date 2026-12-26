@@ -173,15 +173,15 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
   }, [handleFiles]);
 
   return (
-    <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm">
+    <section className="rounded-2xl border border-[#1f293d] bg-[#111827] p-4 shadow-xl shadow-black/10">
       <div className="mb-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-2">
-          QR code decoder
-          <span className="ml-auto text-xs font-normal text-slate-400">
-            client-side only
+        <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-100">
+          QR Code Decoder
+          <span className="ml-auto text-[9px] font-semibold uppercase tracking-wide text-slate-500">
+            CLIENT-SIDE ONLY
           </span>
         </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-[11px] leading-relaxed text-slate-400">
           Upload, drag &amp; drop, or paste ({'Ctrl+V'}) a QR image. It is
           decoded on an HTML5 canvas in this tab — no image ever leaves your
           browser.
@@ -191,10 +191,10 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`rounded-lg border-2 p-8 text-center transition-colors cursor-pointer ${
+        className={`mt-3 rounded-xl border border-dashed p-5 text-center transition-colors cursor-pointer ${
           isDropActive
-            ? 'border-dashed border-blue-500 bg-blue-50 dark:bg-blue-900/20'
-            : 'border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/30 hover:bg-slate-100 dark:hover:bg-slate-800'
+            ? 'border-blue-500 bg-blue-500/10'
+            : 'border-[#34435a] bg-[#0d1421] hover:bg-[#131b2c]'
         }`}
       >
         <input
@@ -211,20 +211,21 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
           style={{ display: preview ? 'block' : 'none' }}
         />
         <div className="flex flex-col items-center gap-3">
+          <span className="text-3xl text-slate-500" aria-hidden="true">▦</span>
           <label
             htmlFor="qr-file"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer transition-colors"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-[11px] font-semibold text-slate-200 transition hover:bg-[#25334a]"
           >
-            Choose image
+            Choose Image
           </label>
           <button
             onClick={handlePasteButton}
-            className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+            className="rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:bg-[#25334a]"
             title="Paste image from clipboard"
           >
-            Paste from clipboard
+            Paste from Clipboard
           </button>
-          <p className="text-xs text-slate-400 dark:text-slate-500">Drag &amp; drop an image here</p>
+          <p className="text-[10px] text-slate-500">Drag &amp; drop an image here</p>
         </div>
       </div>
       {lastDecoded && (

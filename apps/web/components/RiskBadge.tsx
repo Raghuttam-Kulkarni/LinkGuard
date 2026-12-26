@@ -1,70 +1,17 @@
-'use client';
-
 import type { Severity } from '@linkguard/core';
 
-const VARIANTS: Record<
-  Severity,
-  { bg: string; border: string; text: string; dot: string }
-> = {
-  Safe: {
-    bg: 'bg-green-50',
-    border: 'border-green-200',
-    text: 'text-green-700',
-    dot: 'bg-green-400',
-  },
-  Low: {
-    bg: 'bg-blue-50',
-    border: 'border-blue-200',
-    text: 'text-blue-700',
-    dot: 'bg-blue-400',
-  },
-  Medium: {
-    bg: 'bg-amber-50',
-    border: 'border-amber-200',
-    text: 'text-amber-700',
-    dot: 'bg-amber-400',
-  },
-  High: {
-    bg: 'bg-orange-50',
-    border: 'border-orange-200',
-    text: 'text-orange-700',
-    dot: 'bg-orange-400',
-  },
-  Critical: {
-    bg: 'bg-red-50',
-    border: 'border-red-200',
-    text: 'text-red-700',
-    dot: 'bg-red-400',
-  },
-};
+const COLORS: Record<Severity, string> = { Safe: '#10b981', Low: '#60a5fa', Medium: '#f59e0b', High: '#f97316', Critical: '#ef4444' };
 
-export function RiskBadge({
-  score,
-  severity,
-}: {
-  score: number;
-  severity: Severity;
-}) {
-  const variant = VARIANTS[severity];
+export function RiskBadge({ score, severity }: { score: number; severity: Severity }) {
+  const color = COLORS[severity];
+  const circumference = 2 * Math.PI * 23;
   return (
-    <div className="flex items-center gap-3 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
-      <span
-        className={`inline-flex h-2.5 w-2.5 rounded-full ${variant.dot}`}
-        aria-hidden="true"
-      />
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          Risk score
-        </p>
-        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-          {score} / 100
-        </p>
-      </div>
-      <span
-        className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${variant.border} ${variant.text}`}
-      >
-        {severity}
-      </span>
+    <div className="relative h-[68px] w-[68px] shrink-0" role="img" aria-label={`Risk score ${score} out of 100, ${severity}`}>
+      <svg className="h-full w-full -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="23" fill="none" stroke="#26334a" strokeWidth="4" />
+        <circle cx="28" cy="28" r="23" fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - Math.max(0, Math.min(100, score)) / 100)} />
+      </svg>
+      <span className="absolute inset-0 flex flex-col items-center justify-center"><strong className="text-lg leading-none" style={{ color }}>{score}</strong><small className="mt-0.5 text-[8px] text-slate-500">/ 100</small></span>
     </div>
   );
 }

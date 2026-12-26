@@ -25,8 +25,8 @@ function resolveTheme(theme: Theme): 'dark' | 'light' {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('system');
-  const [resolved, setResolved] = useState<'dark' | 'light'>('light');
+  const [theme, setTheme] = useState<Theme>('dark');
+  const [resolved, setResolved] = useState<'dark' | 'light'>('dark');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export function ThemeToggle() {
 
   const toggle = useCallback(() => {
     setTheme((prev) =>
-      prev === 'dark' ? 'light' : prev === 'light' ? 'system' : 'dark',
+      prev === 'dark' ? 'light' : 'dark',
     );
   }, []);
 
@@ -71,7 +71,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+      className="rounded-lg border border-[#26334a] bg-[#131b2c] px-2.5 py-1.5 text-xs text-slate-300 transition hover:bg-[#1b2638]"
     >
       {icon}
     </button>

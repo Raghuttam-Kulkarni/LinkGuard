@@ -20,12 +20,12 @@ export default function RootLayout({
         <script
           id="linkguard-theme-init"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var key='linkguard:theme';var stored=localStorage.getItem(key);var dark=stored==='dark'||(stored!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark){document.documentElement.classList.add('dark')}else if(stored==='light'){document.documentElement.classList.add('light')}}catch(e){}}())`,
+            __html: `(function(){try{var key='linkguard:theme';var stored=localStorage.getItem(key);if(stored==='light'){document.documentElement.classList.add('light')}else{document.documentElement.classList.add('dark')}}catch(e){document.documentElement.classList.add('dark')}}())`,
           }}
         />
       </head>
       <body
-        className="antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
+        className="antialiased bg-[#0b0f19] text-slate-100"
       >
         {children}
       </body>

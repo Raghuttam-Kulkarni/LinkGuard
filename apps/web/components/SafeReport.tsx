@@ -31,16 +31,14 @@ export function SafeReport({
   return (
     <button
       onClick={handleCopy}
-      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-center justify-center gap-2 transition-colors"
+      className="rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-[#25334a]"
       title="Copy a defanged plain-text security report to the clipboard"
       aria-label="Copy safe security report"
     >
       {copied ? (
-        <span className="flex items-center gap-1 text-green-700 dark:text-green-400">
-          ✓ Copied!
-        </span>
+        <span className="text-emerald-300">✓ Copied Report</span>
       ) : (
-        <span className="flex items-center gap-1">📋 Copy Safe Report (Text)</span>
+        <span>Copy Report</span>
       )}
     </button>
   );

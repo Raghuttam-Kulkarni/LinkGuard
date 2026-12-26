@@ -1,14 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-
-import {
-  parseURL,
-  scanURL,
-  type ScanResult,
-} from '@linkguard/core';
-import { buildAnatomy } from '@/lib/url';
-import type { UrlAnatomy } from '@/lib/url';
+import { scanURL, type ScanResult } from '@linkguard/core';
 import { AnatomyChips } from '@/components/AnatomyChips';
 import { EvidenceCards } from '@/components/EvidenceCards';
 import { DnsLookup } from '@/components/DnsLookup';
@@ -17,131 +10,112 @@ import { QrDecoder } from '@/components/QrDecoder';
 import { RecentScans } from '@/components/RecentScans';
 import { RiskBadge } from '@/components/RiskBadge';
 import { SafeReport } from '@/components/SafeReport';
-import { UrlComparison } from '@/components/UrlComparison';
 import { UrlInput } from '@/components/UrlInput';
 import { saveHistoryEntry } from '@/lib/history';
+import { buildAnatomy } from '@/lib/url';
 
 const SAMPLE_LINKS = [
-  {
-    label: 'Clean URL',
-    value: 'https://www.example.com/path?utm_source=newsletter&id=123',
-  },
-  {
-    label: 'Tracking link',
-    value:
-      'https://shop.example.com/item?id=42&utm_campaign=spring-sale&fbclid=abc123def',
-  },
-  {
-    label: 'Open redirect',
-    value: 'https://trusted.com/redirect?url=https://bit.ly/xyz',
-  },
-  {
-    label: 'Homograph / IDN (defanged)',
-    value: 'hxxps://xn--example[.]com/',
-  },
+  { label: 'Clean URL', value: 'https://www.example.com/path?utm_source=newsletter&id=123' },
+  { label: 'Tracking Link', value: 'https://shop.example.com/item?id=42&utm_campaign=spring-sale&fbclid=abc123def' },
+  { label: 'Open Redirect', value: 'https://trusted.com/redirect?url=https://bit.ly/xyz' },
+  { label: 'Homograph / IDN (defanged)', value: 'hxxps://xn--example[.]com/' },
+  { label: 'Credential Trick', value: 'https://accounts.google.com@example.com/login?utm_source=test' },
+  { label: 'Hex IP-as-Host', value: 'http://0xc0a80001/login' },
 ] as const;
 
+function severityLabel(result: ScanResult) {
+  if (result.severity === 'Safe') return 'SAFE';
+  if (result.severity === 'High' || result.severity === 'Critical') return 'HIGH RISK - DECEPTIVE LINK';
+  if (result.severity === 'Medium') return 'MEDIUM RISK';
+  return 'LOW RISK';
+}
+
 export default function Page() {
-  const [input, setInput] = useState('');
   const [result, setResult] = useState<ScanResult | null>(null);
-  const [scanning, setScanning] = useState(false);
-  // Opt-in Cloudflare DoH lookups — strictly off by default (zero-upload default).
   const [dohEnabled, setDohEnabled] = useState(false);
-  const [dohHostname, setDohHostname] = useState<string | null>(null);
 
-  const handleScan = useCallback(
-    (value: string) => {
-      setInput(value);
-      setScanning(true);
-      // scanURL is 100% client-side: refangs, decodes, unwraps redirects,
-      // runs heuristics and scores — nothing leaves the browser.
-      const next = scanURL(value);
-      setResult(next);
-      setDohHostname(next.parsed.host || null);
-      // Persist locally only — never uploaded.
-      void saveHistoryEntry({
-        input: value,
-        timestamp: Date.now(),
-        refanged: next.refanged,
-        score: next.score,
-        severity: next.severity,
-      });
-      setScanning(false);
-    },
-    []
-  );
+  const handleScan = useCallback((value: string) => {
+    const next = scanURL(value);
+    setResult(next);
+    void saveHistoryEntry({ input: value, timestamp: Date.now(), refanged: next.refanged, score: next.score, severity: next.severity });
+    window.dispatchEvent(new Event('linkguard:history-updated'));
+  }, []);
 
-  const handleDecodedQr = useCallback(
-    (data: string) => {
-      handleScan(data);
-    },
-    [handleScan]
-  );
-
-  const anatomy: UrlAnatomy | null = result
-    ? buildAnatomy(result.input, result.parsed)
-    : null;
+  const anatomy = result ? buildAnatomy(result.input, result.parsed) : null;
+  const topRule = result?.rules.filter((r) => r.triggered).sort((a, b) => b.weight - a.weight)[0];
+  const hostname = result?.parsed.host || null;
+  const gaugeColor = !result || result.severity === 'Safe' ? '#10b981' : ['High', 'Critical'].includes(result.severity) ? '#ef4444' : '#f59e0b';
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-[#0b0f19] text-slate-100">
       <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold tracking-tight">LinkGuard URL Inspector</h1>
-          <p className="mt-1 text-slate-600">
-            Paste a URL or defanged link (hxxps://evil[.]com) above, or decode a
-            QR code, to inspect it locally. All scanning happens in this tab.
-          </p>
-        </div>
-
-        <RecentScans onReload={handleScan} />
+      <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8">
+        <section className="mb-7 text-center">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[.22em] text-blue-400">Private by design · analyzed in this tab</div>
+          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">LinkGuard URL Inspector</h1>
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-400">Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.</p>
+        </section>
 
         <UrlInput onScan={handleScan} samples={SAMPLE_LINKS} />
 
-        <div className="mt-8">
-          <QrDecoder onDecoded={handleDecodedQr} />
-        </div>
+        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <aside className="space-y-4 lg:col-span-4">
+            <QrDecoder onDecoded={handleScan} />
+            <RecentScans onReload={handleScan} />
+          </aside>
 
-        {result ? (
-          <div className="mt-8 grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-4 space-y-4">
-              <RiskBadge score={result.score} severity={result.severity} />
-              <EvidenceCards rules={result.rules} />
-              <SafeReport result={result} />
-            </div>
-            <div className="lg:col-span-8 space-y-6">
-              <UrlComparison
-                original={result.input}
-                cleaned={result.redirectUnwrapped.url}
-                defanged={result.refanged}
-              />
-              {result.redirectUnwrapped.unwrapped && (
-                <div
-                  className="rounded-lg border border-amber-100 dark:border-amber-900/30 bg-amber-50 dark:bg-amber-900/10 p-3"
-                >
-                  <p className="text-xs font-semibold text-amber-800 dark:text-amber-400 mb-1">
-                    Open-redirect chain followed
-                  </p>
-                  <p className="text-xs text-amber-700 dark:text-amber-400 font-mono break-all">
-                    {result.redirectUnwrapped.chain.join(' &rarr; ')}
-                  </p>
+          <section className="overflow-hidden rounded-2xl border border-[#1f293d] bg-[#111827] shadow-2xl shadow-black/10 lg:col-span-8">
+            <header className="flex items-center justify-between gap-3 border-b border-[#1f293d] px-5 py-4">
+              <div>
+                <h2 className="text-sm font-semibold text-slate-100">Live Inspection Results</h2>
+                <p className="mt-0.5 text-[11px] text-slate-500">Local heuristic analysis · final destination scored</p>
+              </div>
+              <span className="rounded-full border border-[#26334a] bg-[#131b2c] px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-slate-400">{result ? (result.redirectUnwrapped.unwrapped ? 'Redirect destination' : 'Current scan') : 'Awaiting scan'}</span>
+            </header>
+
+            {!result ? (
+              <div className="flex min-h-[360px] flex-col items-center justify-center px-6 text-center">
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#26334a] bg-[#131b2c] text-2xl text-blue-400">⌕</div>
+                <p className="text-sm font-medium text-slate-300">Scan a URL or decode a QR code above to see the risk breakdown.</p>
+                <p className="mt-1 max-w-sm text-xs text-slate-500">Your input stays in this browser. No URL is uploaded for analysis.</p>
+              </div>
+            ) : (
+              <div className="space-y-6 p-4 sm:p-5">
+                <div className="grid gap-4 xl:grid-cols-[.9fr_1.1fr]">
+                  <div className="flex items-center gap-4 rounded-xl border border-[#1f293d] bg-[#131b2c] p-4">
+                    <RiskBadge score={result.score} severity={result.severity} />
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-400">Overall Risk Score</p>
+                      <p className="mt-1 text-sm font-bold" style={{ color: gaugeColor }}>{severityLabel(result)}</p>
+                      <p className="mt-1 text-[11px] text-slate-500">{result.rules.filter((r) => r.triggered).length} signals · scored locally</p>
+                    </div>
+                  </div>
+                  <div className={`rounded-xl border p-4 ${topRule ? 'border-amber-500/25 bg-amber-500/[.07]' : 'border-emerald-500/20 bg-emerald-500/[.06]'}`}>
+                    <div className="flex items-center gap-2">
+                      <span className={topRule ? 'text-amber-400' : 'text-emerald-400'} aria-hidden="true">{topRule ? '⚠' : '✓'}</span>
+                      <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-100">{topRule ? `${topRule.name} Detected` : 'No high-signal deception detected'}</p>
+                      {topRule && <span className="rounded-full bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-300">+{topRule.weight} pts</span>}
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-400">{topRule?.detail ?? 'The local rules found no evidence to report.'}</p>
+                    {result.parsed.username && <p className="mt-2 break-all font-mono text-[11px] text-slate-300">Userinfo <span className="text-amber-300">{result.parsed.username}</span> → host <span className="text-slate-100">{result.parsed.host}</span></p>}
+                  </div>
                 </div>
-              )}
-              {anatomy && <AnatomyChips anatomy={anatomy} />}
-              {dohHostname && (
-                <DnsLookup hostname={dohHostname} enabled={dohEnabled} />
-              )}
-            </div>
-          </div>
-        ) : (
-          <div
-            className="mt-8 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 p-10 text-center"
-          >
-            <p className="text-slate-500 dark:text-slate-400">
-              Scan a URL or decode a QR code above to see the risk breakdown.
-            </p>
-          </div>
-        )}
+
+                <EvidenceCards rules={result.rules} />
+
+                {anatomy && <div className="border-t border-[#1f293d] pt-5"><AnatomyChips anatomy={anatomy} flagged={Boolean(result.parsed.username)} /></div>}
+                {result.redirectUnwrapped.unwrapped && <div className="rounded-lg border border-amber-500/20 bg-amber-500/[.05] p-3"><p className="text-xs font-semibold text-amber-300">Open redirect chain followed</p><p className="mt-1 break-all font-mono text-[11px] text-slate-400">{result.redirectUnwrapped.chain.join(' → ')}</p></div>}
+                {hostname && <DnsLookup hostname={hostname} enabled={dohEnabled} />}
+
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#1f293d] pt-4">
+                  <button onClick={() => void navigator.clipboard?.writeText(result.refanged)} className="rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-[#25334a]">Copy Safe Defanged Link</button>
+                  <SafeReport result={result} />
+                  <span className="ml-auto text-[10px] text-slate-500">Report and history remain on this device.</span>
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
       </main>
     </div>
   );
