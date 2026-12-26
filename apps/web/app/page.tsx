@@ -50,7 +50,7 @@ export default function Page() {
   return (
     <div className="theme-page">
       <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
-      <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8">
+      <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-28 sm:px-6 sm:pt-24 lg:px-8">
         <section className="mb-7 text-center">
           <div className="mb-2 text-[11px] font-semibold uppercase tracking-[.22em] text-blue-400">Private by design · analyzed in this tab</div>
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">LinkGuard URL Inspector</h1>
@@ -109,10 +109,12 @@ export default function Page() {
                 {result.redirectUnwrapped.unwrapped && <div className="theme-alert-warning rounded-lg border p-3"><p className="text-xs font-semibold text-amber-600">Open redirect chain followed</p><p className="mt-1 break-all font-mono text-[11px] text-slate-400">{result.redirectUnwrapped.chain.join(' → ')}</p></div>}
                 {hostname && <DnsLookup hostname={hostname} enabled={dohEnabled} />}
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
-                  <button onClick={() => void navigator.clipboard?.writeText(result.refanged)} className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition">Copy Safe Defanged Link</button>
-                  <SafeReport result={result} />
-                  <FaultyLinkReport result={result} />
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button onClick={() => void navigator.clipboard?.writeText(result.refanged)} className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition">Copy Safe Defanged Link</button>
+                    <SafeReport result={result} />
+                    <FaultyLinkReport result={result} />
+                  </div>
                   <span className="ml-auto text-[10px] text-slate-500">Report and history remain on this device.</span>
                 </div>
               </div>

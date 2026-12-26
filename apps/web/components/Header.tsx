@@ -4,7 +4,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Header({ dohEnabled, onDohToggle }: { dohEnabled: boolean; onDohToggle: (enabled: boolean) => void }) {
   return (
-    <header className="theme-header sticky top-0 z-50 border-b backdrop-blur-md">
+    <header className="theme-header fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#main" className="flex min-w-0 items-center gap-3" aria-label="LinkGuard home">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-lg text-cyan-700 dark:text-cyan-300">⌁</span>
