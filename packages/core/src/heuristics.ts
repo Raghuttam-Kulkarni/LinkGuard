@@ -46,7 +46,7 @@ export function ruleHomograph(parsed: ParsedURL): RuleResult {
   return {
     name: 'Homograph / Punycode (xn--)',
     triggered,
-    weight: 25,
+    weight: 40,
     detail: triggered
       ? 'Domain uses punycode (xn--), possible IDN homograph spoof of a brand'
       : undefined,
@@ -59,9 +59,32 @@ export function ruleAtCredential(parsed: ParsedURL): RuleResult {
   return {
     name: '@ Credential Trick',
     triggered,
-    weight: 20,
+    weight: 50,
     detail: triggered
       ? 'Credentials before @; the browser connects to the host after @'
+      : undefined,
+  };
+}
+
+/**
+ * 8. @ credential trick with domain-like userinfo: `accounts.google.com@evil.com`
+ * — the userinfo before @ looks like a domain, so the attacker is borrowing a
+ * trusted domain's lookalike as the fake credential. Bonus on top of rule 2.
+ *
+ * Domain-like = contains a dot followed by a TLD-like suffix (2-6 letters)
+ * at the end of the userinfo, e.g. `accounts.google.com`, `paypal.com`.
+ */
+const DOMAIN_LIKE_USERINFO_RE = /\.[a-zA-Z]{2,6}$/;
+
+export function ruleAtCredentialDomainLike(parsed: ParsedURL): RuleResult {
+  const triggered =
+    parsed.username !== undefined && DOMAIN_LIKE_USERINFO_RE.test(parsed.username);
+  return {
+    name: '@ Credential Trick (domain-like userinfo)',
+    triggered,
+    weight: 15,
+    detail: triggered
+      ? `Userinfo "${parsed.username}" before @ looks like a domain; likely spoofing that domain`
       : undefined,
   };
 }
@@ -154,6 +177,7 @@ export const HEURISTIC_RULES = [
   ruleExcessiveSubdomains,
   ruleHighAbuseTLD,
   ruleURLShortener,
+  ruleAtCredentialDomainLike,
 ] as const;
 
 /** Run every heuristic rule against a parsed URL. */

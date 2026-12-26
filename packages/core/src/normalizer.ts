@@ -9,6 +9,12 @@
 
 const SCHEME_RE = /^https?:\/\//i;
 const DEFANGED_SCHEME_RE = /^hxxps?:\/\//i;
+/** Any bracketed/braced/parenthesized defanged dot: [.] (.) {.} */
+const DEFANGED_DOT_RE = /\[(\.)\]|\((\.)\)|\{(\.)\}/g;
+/** Defanged colon: [:] */
+const DEFANGED_COLON_RE = /\[:\]/g;
+/** Dots surrounded by spaces, e.g. `example . com` */
+const DOT_SPACES_RE = /\s*\.\s*/g;
 
 /**
  * Convert a live link into dead display text:
@@ -26,12 +32,18 @@ export function defang(input: string): string {
  * Safely convert defanged text back into a normal URL string for inspection:
  *   hxxps://evil[.]com  ->  https://evil.com
  *
+ * Handles the common defang variants hxxp/hXXps (any case), [.], (.), {.},
+ * [:] and dots with spaces around them (e.g. `example . com`).
+ *
  * The refanged string is never opened by this package; it is only inspected.
  */
 export function refang(input: string): string {
   return input
     .replace(DEFANGED_SCHEME_RE, (scheme) => scheme.toLowerCase().replace('hxxp', 'http'))
-    .replace(/\[\.\]/g, '.');
+    .replace(/\[\.\]/g, '.')
+    .replace(DEFANGED_DOT_RE, '.')
+    .replace(DEFANGED_COLON_RE, ':')
+    .replace(DOT_SPACES_RE, '.');
 }
 
 /**
@@ -63,11 +75,12 @@ export function recursiveDecode(
 
 /**
  * Convenience: refang a possibly-defanged input, then recursively decode it
- * so heuristics always inspect the real, final characters.
+ * so heuristics always inspect the real, final characters. A final refang
+ * pass catches obfuscation that only appears after decoding (e.g. %28.%29).
  */
 export function normalize(
   input: string,
   options: { maxPasses?: number } = {}
 ): string {
-  return recursiveDecode(refang(input), options);
+  return refang(recursiveDecode(refang(input), options));
 }

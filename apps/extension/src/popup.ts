@@ -21,7 +21,7 @@ import { scanURL, type ScanResult } from '@linkguard/core'
  * The inspected URL is deliberately NOT appended — preserving zero-leak
  * privacy: no inspected URL is sent to the web app.
  */
-const WEB_APP_URL = 'https://linkguard.vercel.app'
+const WEB_APP_URL = 'https://link-guard-six-flame.vercel.app/'
 
 // ---------------------------------------------------------------------------
 // Elements

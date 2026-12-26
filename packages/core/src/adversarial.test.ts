@@ -29,6 +29,11 @@ import { ParsedURL } from './types';
 const host = (h: string): ParsedURL => parseURL('https://' + h + '/path');
 
 describe('adversarial: defanged inputs', () => {
+  it('normalizes parenthesized, braced, and colon defang variants', () => {
+    expect(normalize('hXXp://example(.)com')).toBe('http://example.com');
+    expect(normalize('https://example{.}com')).toBe('https://example.com');
+    expect(normalize('hXXps[:]//example . com')).toBe('https://example.com');
+  });
   it('refangs hxxps / hxxp defanged links back to live URLs', () => {
     expect(refang('hxxps://example[.]com/login')).toBe(
       'https://example.com/login'
@@ -138,12 +143,13 @@ describe('adversarial: chained redirects', () => {
 
   it('scans the final destination of a chained redirect end-to-end', () => {
     const result = scanURL(
-      'https://a.com/go?url=https://b.com/out?target=https://c.com/bad'
+      'https://a.com/go?url=https://b.com/out?target=https://xn--example.com/bad'
     );
     expect(result.redirectUnwrapped.unwrapped).toBe(true);
-    expect(result.redirectUnwrapped.url).toBe('https://c.com/bad');
-    expect(result.score).toBe(0);
-    expect(result.safe).toBe(true);
+    expect(result.redirectUnwrapped.url).toBe('https://xn--example.com/bad');
+    expect(result.rules.find((r) => r.name === 'Homograph / Punycode (xn--)')?.triggered).toBe(true);
+    expect(result.score).toBe(40);
+    expect(result.severity).toBe('Medium');
   });
 
   it('stops at a redirect loop instead of cycling forever', () => {
@@ -172,15 +178,15 @@ describe('adversarial: IDN homograph and punycode', () => {
     ).toBe(true);
   });
 
-  it('rates an IDN homograph link as Low end-to-end', () => {
+  it('rates an IDN homograph link as Medium end-to-end', () => {
     const result = scanURL('https://xn--n8j.com/login');
     expect(
       result.rules.some(
         (r) => r.name === 'Homograph / Punycode (xn--)' && r.triggered
       )
     ).toBe(true);
-    expect(result.score).toBe(25);
-    expect(result.severity).toBe('Low');
+    expect(result.score).toBe(40);
+    expect(result.severity).toBe('Medium');
   });
 
   it('does not flag a plain ASCII domain', () => {
@@ -208,22 +214,31 @@ describe('adversarial: @ credential trick', () => {
     expect(parsed.host).toBe('attacker.example');
   });
 
-  it('flags the @ credential trick with weight 20', () => {
+  it('flags the @ credential trick with weight 50', () => {
     const rule = runHeuristics(
       parseURL('https://accounts.google.com@attacker.example/')
     ).find((r) => r.name === '@ Credential Trick');
     expect(rule).toBeDefined();
     expect(rule!.triggered).toBe(true);
-    expect(rule!.weight).toBe(20);
+    expect(rule!.weight).toBe(50);
   });
 
-  it('rates an @ trick to a lookalike domain as Low end-to-end', () => {
+  it('adds 15 points when credential userinfo looks like a domain', () => {
+    const result = scanURL('https://accounts.google.com@example.com/');
+    const bonus = result.rules.find((r) => r.name === '@ Credential Trick (domain-like userinfo)');
+    expect(bonus?.triggered).toBe(true);
+    expect(bonus?.weight).toBe(15);
+    expect(result.score).toBe(65);
+    expect(result.severity).toBe('High');
+  });
+
+  it('rates an @ trick to a lookalike domain as High end-to-end', () => {
     const result = scanURL('https://accounts.google.com@attacker.example/');
     expect(
       result.rules.some((r) => r.name === '@ Credential Trick' && r.triggered)
     ).toBe(true);
-    expect(result.score).toBe(20);
-    expect(result.severity).toBe('Low');
+    expect(result.score).toBe(65);
+    expect(result.severity).toBe('High');
     expect(result.safe).toBe(false);
   });
 });
@@ -241,6 +256,14 @@ describe('adversarial: IP obfuscation and unusual ports', () => {
       (r) => r.name === 'IP-as-Host'
     );
     expect(rule?.triggered).toBe(true);
+  });
+
+  it('flags decimal and hex IPv4 obfuscation examples', () => {
+    for (const url of ['http://3232235777/', 'http://0xc0a80001/']) {
+      const result = scanURL(url);
+      expect(result.rules.find((r) => r.name === 'IP-as-Host')?.triggered).toBe(true);
+      expect(result.score).toBeGreaterThanOrEqual(20);
+    }
   });
 
   it('flags hex-encoded IP hosts (0x7f000001 = 127.0.0.1)', () => {

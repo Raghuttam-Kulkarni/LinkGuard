@@ -38,6 +38,13 @@ describe('normalizer', () => {
     expect(refang('https://already-normal.com')).toBe('https://already-normal.com');
   });
 
+  it('normalizes defanged schemes, delimiters, and spaced dots before parsing', () => {
+    expect(normalize('hXXps://example[.]com')).toBe('https://example.com');
+    expect(normalize('hXXp://example(.)com')).toBe('http://example.com');
+    expect(normalize('http://example{.}com')).toBe('http://example.com');
+    expect(normalize('hXXps[:]//example . com')).toBe('https://example.com');
+  });
+
   it('defang then refang round-trips', () => {
     expect(refang(defang('https://evil.com/path'))).toBe('https://evil.com/path');
   });
@@ -231,8 +238,8 @@ describe('heuristics', () => {
   });
 
   it('assigns the documented weights to every rule', () => {
-    expect(runHeuristics(host('xn--a.com'))[0].weight).toBe(25);
-    expect(runHeuristics(parseURL('https://u@x.com/'))[1].weight).toBe(20);
+    expect(runHeuristics(host('xn--a.com'))[0].weight).toBe(40);
+    expect(runHeuristics(parseURL('https://u@x.com/'))[1].weight).toBe(50);
     expect(runHeuristics(host('1.2.3.4'))[2].weight).toBe(20);
     expect(runHeuristics(parseURL('https://x.com:9999/'))[3].weight).toBe(10);
     expect(runHeuristics(host('a.b.c.d.e.com'))[4].weight).toBe(15);
@@ -281,18 +288,28 @@ describe('engine (end-to-end)', () => {
     expect(
       result.rules.some((r) => r.name === 'Homograph / Punycode (xn--)' && r.triggered)
     ).toBe(true);
-    expect(result.score).toBe(25);
-    expect(result.severity).toBe('Low');
+    expect(result.score).toBe(40);
+    expect(result.severity).toBe('Medium');
   });
 
-  it('rates an @ trick to a punycode host as Medium', () => {
+  it('rates an @ trick to a punycode host as Critical', () => {
     const result = scanURL('https://paypal.com@xn--example.com/');
     expect(result.rules.some((r) => r.name === '@ Credential Trick' && r.triggered)).toBe(true);
     expect(
       result.rules.some((r) => r.name === 'Homograph / Punycode (xn--)' && r.triggered)
     ).toBe(true);
     expect(result.score).toBeGreaterThanOrEqual(40);
-    expect(result.severity).toBe('Medium');
+    expect(result.severity).toBe('Critical');
+  });
+
+  it('rates a single credential spoof and IDN homograph above Low', () => {
+    const credential = scanURL('https://user@ordinary.example/');
+    expect(credential.score).toBe(50);
+    expect(credential.severity).toBe('Medium');
+
+    const homograph = scanURL('https://xn--example.com/');
+    expect(homograph.score).toBe(40);
+    expect(homograph.severity).toBe('Medium');
   });
 
   it('rates a raw IP host on an unusual port as at least Low', () => {
@@ -312,13 +329,13 @@ describe('engine (end-to-end)', () => {
     expect(result.severity).toBe('Safe');
   });
 
-  it('rates multiple combined red flags as High', () => {
+  it('rates multiple combined red flags as Critical', () => {
     const result = scanURL(
       'https://www@login.microsoft.com.security-check.xn--example.com:8443/'
     );
     expect(result.redirectUnwrapped.unwrapped).toBe(false);
     expect(result.score).toBeGreaterThanOrEqual(60);
-    expect(result.severity).toBe('High');
+    expect(result.severity).toBe('Critical');
   });
 
   it('does not mutate the input string', () => {
