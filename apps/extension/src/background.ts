@@ -81,7 +81,7 @@ function setupOffscreenPort(): void {
         void saveLastResult({
           source: 'qr',
           input: msg.imageUrl ?? '',
-          qrData: msg.data ?? null,
+          qrData: msg.data ?? undefined,
         })
       }
     })
@@ -105,7 +105,7 @@ async function ensureOffscreen(): Promise<void> {
   try {
     await chrome.offscreen.createDocument({
       url: OFFSCREEN_PATH,
-      reasons: ['DOM_SCRAPING'],
+      reasons: [chrome.offscreen.Reason.DOM_SCRAPING],
       justification: 'Decode QR code image on an HTML5 canvas using jsqr',
     })
     // The offscreen document connects via runtime.connect as it loads.
