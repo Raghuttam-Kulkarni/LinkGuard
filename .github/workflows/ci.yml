@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build core package (@linkguard/core)
+        run: npm run build:core
+
+      - name: Run core tests (vitest)
+        run: npm run test:core
+
+      - name: Build all workspaces (core, web, extension)
+        run: npm run build:all
+
+      - name: Upload extension dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linkguard-extension-dist
+          path: apps/extension/dist/
+          retention-days: 30

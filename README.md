@@ -1,5 +1,7 @@
 # LinkGuard Local
 
+![CI](https://github.com/Raghuttam-Kulkarni/LinkGuard/actions/workflows/ci.yml/badge.svg)
+
 > Inspect URLs and QR codes entirely in your browser. Local-first, zero-upload
 > by default, deterministic security heuristics — **not an AI wrapper**.
 
@@ -120,6 +122,35 @@ permission:
 | `offscreen` | Runs client-side QR decoding in a hidden offscreen document |
 
 No site data is collected, and nothing is uploaded to a server.
+
+## Deployment & Release
+
+### CI
+
+GitHub Actions runs on every push and pull request to `main`. It installs
+dependencies with `npm ci`, builds and tests `@linkguard/core`, builds all
+workspaces, and publishes `apps/extension/dist/` as the
+`linkguard-extension-dist` build artifact (downloadable from the Actions run
+summary by anyone with access to the repository).
+
+### Web deployment (Vercel)
+
+`apps/web` is a Next.js static site (`output: 'export'`) deployed to Vercel
+with zero configuration via the root `vercel.json`:
+
+- `buildCommand` builds `@linkguard/core` first, then `apps/web`.
+- `outputDirectory` is `apps/web/out` (matching Next.js `output: 'export'`).
+- Security headers are set: `X-Content-Type-Options: nosniff`,
+  `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`.
+
+### Extension release packaging
+
+Run `npm run package:extension` to zip `apps/extension/dist/` into
+`linkguard-extension.zip` at the repo root. Upload the `.zip` to GitHub
+Releases or Microsoft Edge Add-ons.
+
+None of the CI, deployment, or packaging steps touch `packages/core`, so the
+zero-DOM and zero-network guarantees of the scanning engine are preserved.
 
 ## License
 
