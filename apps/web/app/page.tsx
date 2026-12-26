@@ -14,6 +14,7 @@ import { SafeReport } from '@/components/SafeReport';
 import { UrlInput } from '@/components/UrlInput';
 import { saveHistoryEntry } from '@/lib/history';
 import { buildAnatomy } from '@/lib/url';
+import { copyToClipboard } from '@/lib/copy';
 
 const SAMPLE_LINKS = [
   { label: 'Clean URL', value: 'https://www.example.com/path?utm_source=newsletter&id=123' },
@@ -31,6 +32,17 @@ function severityLabel(result: ScanResult) {
   return 'LOW RISK';
 }
 
+function CopyDefangedButton({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    if (await copyToClipboard(value)) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return <button type="button" onClick={() => void handleCopy()} className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition" aria-live="polite">{copied ? '✓ Copied Link' : 'Copy Safe Defanged Link'}</button>;
+}
+
 export default function Page() {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [dohEnabled, setDohEnabled] = useState(false);
@@ -46,11 +58,12 @@ export default function Page() {
   const topRule = result?.rules.filter((r) => r.triggered).sort((a, b) => b.weight - a.weight)[0];
   const hostname = result?.parsed.host || null;
   const gaugeColor = !result || result.severity === 'Safe' ? '#10b981' : ['High', 'Critical'].includes(result.severity) ? '#ef4444' : '#f59e0b';
+  const wasNormalized = Boolean(result && result.normalized !== result.input);
 
   return (
     <div className="theme-page">
       <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
-      <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-28 sm:px-6 sm:pt-24 lg:px-8">
+      <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-36 sm:px-6 sm:pt-24 lg:px-8">
         <section className="mb-7 text-center">
           <div className="mb-2 text-[11px] font-semibold uppercase tracking-[.22em] text-blue-400">Private by design · analyzed in this tab</div>
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">LinkGuard URL Inspector</h1>
@@ -79,10 +92,15 @@ export default function Page() {
                 <div className="theme-raised mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border text-2xl text-blue-400">⌕</div>
                 <p className="text-sm font-medium text-slate-300">Scan a URL or decode a QR code above to see the risk breakdown.</p>
                 <p className="mt-1 max-w-sm text-xs text-slate-500">Your input stays in this browser. No URL is uploaded for analysis.</p>
+                <p className="mt-3 text-[11px] font-medium text-slate-500">Paste / defang <span className="px-1 text-blue-500">→</span> Local score <span className="px-1 text-blue-500">→</span> Sanitized report</p>
                 <div className="mt-4"><FaultyLinkReport result={null} /></div>
               </div>
             ) : (
               <div className="space-y-6 p-4 sm:p-5">
+                {(wasNormalized || result.redirectUnwrapped.unwrapped) && <div className="flex flex-wrap gap-2" aria-label="Local URL processing notes">
+                  {wasNormalized && <span className="rounded-full border border-blue-300 bg-blue-50 px-2.5 py-1 text-[10px] font-medium text-blue-800 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300">Normalized locally before scoring</span>}
+                  {result.redirectUnwrapped.unwrapped && <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-medium text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">Redirect unwrapped locally</span>}
+                </div>}
                 <div className="grid gap-4 xl:grid-cols-[.9fr_1.1fr]">
                   <div className="theme-raised flex items-center gap-4 rounded-xl border p-4">
                     <RiskBadge score={result.score} severity={result.severity} />
@@ -111,7 +129,7 @@ export default function Page() {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <button onClick={() => void navigator.clipboard?.writeText(result.refanged)} className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition">Copy Safe Defanged Link</button>
+                    <CopyDefangedButton value={result.refanged} />
                     <SafeReport result={result} />
                     <FaultyLinkReport result={result} />
                   </div>

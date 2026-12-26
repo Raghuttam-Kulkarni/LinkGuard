@@ -34,6 +34,7 @@ export function SafeReport({
       className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition"
       title="Copy a defanged plain-text security report to the clipboard"
       aria-label="Copy safe security report"
+      aria-live="polite"
     >
       {copied ? (
         <span className="text-emerald-300">✓ Copied Report</span>

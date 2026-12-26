@@ -73,8 +73,35 @@ html[data-theme='light'] .theme-page .text-emerald-300 { color: #047857; }
 html[data-theme='light'] .theme-page .text-blue-400 { color: #1d4ed8; }
 
 button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
 ::selection { background: rgb(37 99 235 / 30%); }
 
 pre-wrap {
   white-space: pre-wrap;
+}
+
+@media print {
+  @page { margin: 14mm; }
+  html, body, .theme-page { background: #fff !important; color: #0f172a !important; }
+  .theme-header,
+  .print-hidden,
+  .theme-page button,
+  .theme-page [role='switch'] { display: none !important; }
+  #main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .theme-card, .theme-raised { background: #fff !important; border-color: #cbd5e1 !important; box-shadow: none !important; color: #0f172a !important; }
+  .theme-rule-clean { background: #f8fafc !important; }
+  .theme-rule-triggered, .theme-alert-warning { background: #fff7ed !important; border-color: #fdba74 !important; }
+  .theme-alert-safe { background: #ecfdf5 !important; border-color: #6ee7b7 !important; }
+  .font-mono { color: #0f172a !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; }
+  .theme-page [class*='text-slate-'] { color: #334155 !important; }
+  .theme-page [class*='text-white'] { color: #0f172a !important; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

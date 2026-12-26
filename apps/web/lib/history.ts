@@ -31,10 +31,18 @@ export function loadHistory(): HistoryEntry[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed
+    const entries = parsed
       .filter(isHistoryEntry)
       .sort((a, b) => b.timestamp - a.timestamp)
       .slice(0, MAX_HISTORY_ENTRIES);
+    if (entries.length !== parsed.length) {
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(entries));
+      } catch {
+        // History remains readable in memory if storage is unavailable.
+      }
+    }
+    return entries;
   } catch {
     // Corrupt storage — treat as empty rather than crashing the inspector.
     return [];
@@ -47,16 +55,24 @@ export function saveHistoryEntry(
 ): HistoryEntry {
   const next: HistoryEntry = { ...entry, id: generateId() };
   const current = loadHistory();
-  localStorage.setItem(
-    HISTORY_STORAGE_KEY,
-    JSON.stringify([next, ...current].slice(0, MAX_HISTORY_ENTRIES)),
-  );
+  try {
+    localStorage.setItem(
+      HISTORY_STORAGE_KEY,
+      JSON.stringify([next, ...current].slice(0, MAX_HISTORY_ENTRIES)),
+    );
+  } catch {
+    // Scanning still works when local storage is full or disabled.
+  }
   return next;
 }
 
 /** Wipe all scan history from localStorage immediately. */
 export function clearHistory(): void {
-  localStorage.removeItem(HISTORY_STORAGE_KEY);
+  try {
+    localStorage.removeItem(HISTORY_STORAGE_KEY);
+  } catch {
+    // Ignore unavailable local storage.
+  }
 }
 
 function isHistoryEntry(e: unknown): e is HistoryEntry {
