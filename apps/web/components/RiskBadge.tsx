@@ -8,7 +8,7 @@ export function RiskBadge({ score, severity }: { score: number; severity: Severi
   return (
     <div className="relative h-[68px] w-[68px] shrink-0" role="img" aria-label={`Risk score ${score} out of 100, ${severity}`}>
       <svg className="h-full w-full -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
-        <circle cx="28" cy="28" r="23" fill="none" stroke="#26334a" strokeWidth="4" />
+        <circle cx="28" cy="28" r="23" fill="none" stroke="var(--gauge-track)" strokeWidth="4" />
         <circle cx="28" cy="28" r="23" fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - Math.max(0, Math.min(100, score)) / 100)} />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center"><strong className="text-lg leading-none" style={{ color }}>{score}</strong><small className="mt-0.5 text-[8px] text-slate-500">/ 100</small></span>

@@ -173,7 +173,7 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
   }, [handleFiles]);
 
   return (
-    <section className="rounded-2xl border border-[#1f293d] bg-[#111827] p-4 shadow-xl shadow-black/10">
+    <section className="theme-card rounded-2xl border p-4 shadow-xl shadow-black/10">
       <div className="mb-3">
         <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-100">
           QR Code Decoder
@@ -194,7 +194,7 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
         className={`mt-3 rounded-xl border border-dashed p-5 text-center transition-colors cursor-pointer ${
           isDropActive
             ? 'border-blue-500 bg-blue-500/10'
-            : 'border-[#34435a] bg-[#0d1421] hover:bg-[#131b2c]'
+            : 'theme-input hover:bg-slate-100 dark:hover:bg-slate-800'
         }`}
       >
         <input
@@ -207,20 +207,20 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
         />
         <canvas
           ref={previewCanvasRef}
-          className="max-w-[480px] max-h-[360px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-sm mx-auto mb-3"
+          className="max-w-[480px] max-h-[360px] rounded-lg border border-slate-300 bg-slate-100 shadow-sm mx-auto mb-3 dark:border-slate-700 dark:bg-slate-800"
           style={{ display: preview ? 'block' : 'none' }}
         />
         <div className="flex flex-col items-center gap-3">
           <span className="text-3xl text-slate-500" aria-hidden="true">▦</span>
           <label
             htmlFor="qr-file"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-[11px] font-semibold text-slate-200 transition hover:bg-[#25334a]"
+            className="theme-button theme-hover inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-[11px] font-semibold transition"
           >
             Choose Image
           </label>
           <button
             onClick={handlePasteButton}
-            className="rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-[11px] font-semibold text-slate-300 transition hover:bg-[#25334a]"
+            className="theme-button theme-hover rounded-lg border px-3 py-2 text-[11px] font-semibold transition"
             title="Paste image from clipboard"
           >
             Paste from Clipboard
@@ -229,7 +229,7 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
         </div>
       </div>
       {lastDecoded && (
-        <div className="mt-4 rounded-lg border border-blue-200 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20 p-3">
+        <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-700 dark:bg-blue-900/20">
           <p className="text-xs font-semibold text-blue-800 dark:text-blue-400 mb-1">
             QR decoded to URL
           </p>

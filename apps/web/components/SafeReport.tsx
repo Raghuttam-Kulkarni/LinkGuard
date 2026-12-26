@@ -31,7 +31,7 @@ export function SafeReport({
   return (
     <button
       onClick={handleCopy}
-      className="rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-[#25334a]"
+      className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition"
       title="Copy a defanged plain-text security report to the clipboard"
       aria-label="Copy safe security report"
     >

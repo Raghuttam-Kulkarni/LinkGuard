@@ -78,7 +78,7 @@ export function DnsLookup({
       )}
 
       {status === 'error' && (
-        <div className="rounded-lg border border-red-900/30 dark:border-red-700 bg-red-900/20 p-3">
+        <div className="rounded-lg border border-red-300 bg-red-50 p-3 dark:border-red-700 dark:bg-red-900/20">
           <p className="text-xs font-semibold text-red-800 dark:text-red-400 mb-1">
             Lookup failed
           </p>

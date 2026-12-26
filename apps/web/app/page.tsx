@@ -47,7 +47,7 @@ export default function Page() {
   const gaugeColor = !result || result.severity === 'Safe' ? '#10b981' : ['High', 'Critical'].includes(result.severity) ? '#ef4444' : '#f59e0b';
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-100">
+    <div className="theme-page">
       <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
       <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8">
         <section className="mb-7 text-center">
@@ -64,25 +64,25 @@ export default function Page() {
             <RecentScans onReload={handleScan} />
           </aside>
 
-          <section className="overflow-hidden rounded-2xl border border-[#1f293d] bg-[#111827] shadow-2xl shadow-black/10 lg:col-span-8">
-            <header className="flex items-center justify-between gap-3 border-b border-[#1f293d] px-5 py-4">
+          <section className="theme-card overflow-hidden rounded-2xl border shadow-2xl shadow-black/10 lg:col-span-8">
+            <header className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
               <div>
                 <h2 className="text-sm font-semibold text-slate-100">Live Inspection Results</h2>
                 <p className="mt-0.5 text-[11px] text-slate-500">Local heuristic analysis · final destination scored</p>
               </div>
-              <span className="rounded-full border border-[#26334a] bg-[#131b2c] px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-slate-400">{result ? (result.redirectUnwrapped.unwrapped ? 'Redirect destination' : 'Current scan') : 'Awaiting scan'}</span>
+              <span className="theme-pill rounded-full border px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide">{result ? (result.redirectUnwrapped.unwrapped ? 'Redirect destination' : 'Current scan') : 'Awaiting scan'}</span>
             </header>
 
             {!result ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center px-6 text-center">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#26334a] bg-[#131b2c] text-2xl text-blue-400">⌕</div>
+                <div className="theme-raised mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border text-2xl text-blue-400">⌕</div>
                 <p className="text-sm font-medium text-slate-300">Scan a URL or decode a QR code above to see the risk breakdown.</p>
                 <p className="mt-1 max-w-sm text-xs text-slate-500">Your input stays in this browser. No URL is uploaded for analysis.</p>
               </div>
             ) : (
               <div className="space-y-6 p-4 sm:p-5">
                 <div className="grid gap-4 xl:grid-cols-[.9fr_1.1fr]">
-                  <div className="flex items-center gap-4 rounded-xl border border-[#1f293d] bg-[#131b2c] p-4">
+                  <div className="theme-raised flex items-center gap-4 rounded-xl border p-4">
                     <RiskBadge score={result.score} severity={result.severity} />
                     <div className="min-w-0">
                       <p className="text-xs text-slate-400">Overall Risk Score</p>
@@ -90,7 +90,7 @@ export default function Page() {
                       <p className="mt-1 text-[11px] text-slate-500">{result.rules.filter((r) => r.triggered).length} signals · scored locally</p>
                     </div>
                   </div>
-                  <div className={`rounded-xl border p-4 ${topRule ? 'border-amber-500/25 bg-amber-500/[.07]' : 'border-emerald-500/20 bg-emerald-500/[.06]'}`}>
+                  <div className={`rounded-xl border p-4 ${topRule ? 'theme-alert-warning' : 'theme-alert-safe'}`}>
                     <div className="flex items-center gap-2">
                       <span className={topRule ? 'text-amber-400' : 'text-emerald-400'} aria-hidden="true">{topRule ? '⚠' : '✓'}</span>
                       <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-100">{topRule ? `${topRule.name} Detected` : 'No high-signal deception detected'}</p>
@@ -103,12 +103,12 @@ export default function Page() {
 
                 <EvidenceCards rules={result.rules} />
 
-                {anatomy && <div className="border-t border-[#1f293d] pt-5"><AnatomyChips anatomy={anatomy} flagged={Boolean(result.parsed.username)} /></div>}
-                {result.redirectUnwrapped.unwrapped && <div className="rounded-lg border border-amber-500/20 bg-amber-500/[.05] p-3"><p className="text-xs font-semibold text-amber-300">Open redirect chain followed</p><p className="mt-1 break-all font-mono text-[11px] text-slate-400">{result.redirectUnwrapped.chain.join(' → ')}</p></div>}
+                {anatomy && <div className="border-t border-[var(--border)] pt-5"><AnatomyChips anatomy={anatomy} flagged={Boolean(result.parsed.username)} /></div>}
+                {result.redirectUnwrapped.unwrapped && <div className="theme-alert-warning rounded-lg border p-3"><p className="text-xs font-semibold text-amber-600">Open redirect chain followed</p><p className="mt-1 break-all font-mono text-[11px] text-slate-400">{result.redirectUnwrapped.chain.join(' → ')}</p></div>}
                 {hostname && <DnsLookup hostname={hostname} enabled={dohEnabled} />}
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#1f293d] pt-4">
-                  <button onClick={() => void navigator.clipboard?.writeText(result.refanged)} className="rounded-lg border border-[#34435a] bg-[#1b2638] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:bg-[#25334a]">Copy Safe Defanged Link</button>
+                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
+                  <button onClick={() => void navigator.clipboard?.writeText(result.refanged)} className="theme-button theme-hover rounded-lg border px-3 py-2 text-xs font-semibold transition">Copy Safe Defanged Link</button>
                   <SafeReport result={result} />
                   <span className="ml-auto text-[10px] text-slate-500">Report and history remain on this device.</span>
                 </div>

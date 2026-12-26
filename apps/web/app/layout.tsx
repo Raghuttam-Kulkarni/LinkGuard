@@ -14,18 +14,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Early theme sync: apply dark class before hydration to avoid a flash of light mode. */}
+        {/* Resolve persisted theme before first paint. */}
         <script
           id="linkguard-theme-init"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var key='linkguard:theme';var stored=localStorage.getItem(key);if(stored==='light'){document.documentElement.classList.add('light')}else{document.documentElement.classList.add('dark')}}catch(e){document.documentElement.classList.add('dark')}}())`,
+            __html: `(function(){var root=document.documentElement;var theme='dark';try{theme=localStorage.getItem('linkguard:theme')==='light'?'light':'dark'}catch(e){}root.dataset.theme=theme;root.classList.remove('light','dark');root.classList.add(theme)})()`,
           }}
         />
       </head>
       <body
-        className="antialiased bg-[#0b0f19] text-slate-100"
+        className="antialiased"
       >
         {children}
       </body>
