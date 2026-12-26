@@ -58,6 +58,7 @@ body {
 .theme-rule-triggered { background: color-mix(in srgb, #f97316 7%, var(--surface)); border-color: color-mix(in srgb, #f97316 30%, var(--border)); }
 .theme-alert-warning { background: color-mix(in srgb, #f59e0b 9%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 35%, var(--border)); }
 .theme-alert-safe { background: color-mix(in srgb, #10b981 8%, var(--surface)); border-color: color-mix(in srgb, #10b981 32%, var(--border)); }
+.report-dialog { max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
 
 html[data-theme='light'] .theme-page [class*='text-white'],
 html[data-theme='light'] .theme-page [class*='text-slate-100'] { color: var(--text-primary) !important; }

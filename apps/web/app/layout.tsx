@@ -5,7 +5,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'LinkGuard — Local URL Inspector',
   description:
-    'Inspect URLs and QR codes entirely in your browser. No uploads, no server, local-only by default.',
+    'Inspect URLs and QR codes locally in your browser. Local-only by default, with optional user-triggered hostname-only DNS lookups.',
 };
 
 export default function RootLayout({

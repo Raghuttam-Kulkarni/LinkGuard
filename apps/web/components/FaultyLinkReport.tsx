@@ -87,7 +87,7 @@ export function FaultyLinkReport({ result }: { result: ScanResult | null }) {
     >Report Faulty Link</button>
 
     {open && payload && <div className="print-hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-[2px]" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
-      <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="fault-report-title" className="theme-card w-full max-w-lg rounded-2xl border p-5 shadow-2xl shadow-black/30 focus:outline-none">
+      <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="fault-report-title" className="report-dialog theme-card w-full max-w-lg rounded-2xl border p-5 shadow-2xl shadow-black/30 focus:outline-none">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <h2 id="fault-report-title" className="text-base font-semibold text-slate-900 dark:text-slate-100">Report Faulty Link</h2>
