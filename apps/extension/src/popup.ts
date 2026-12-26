@@ -11,6 +11,19 @@
 import { scanURL, type ScanResult } from '@linkguard/core'
 
 // ---------------------------------------------------------------------------
+// Configuration
+// ---------------------------------------------------------------------------
+
+/**
+ * Hosted web app URL opened by the "Open Full Inspector" link in the popup
+ * footer. Replace with your deployed domain (e.g. your Vercel URL).
+ *
+ * The inspected URL is deliberately NOT appended — preserving zero-leak
+ * privacy: no inspected URL is sent to the web app.
+ */
+const WEB_APP_URL = 'https://linkguard.vercel.app'
+
+// ---------------------------------------------------------------------------
 // Elements
 // ---------------------------------------------------------------------------
 
@@ -27,6 +40,9 @@ const cleanedUrlEl = document.getElementById('cleaned-url') as HTMLElement
 const defangedUrlEl = document.getElementById('defanged-url') as HTMLElement
 const copyDefangedBtn = document.getElementById('copy-defanged') as HTMLButtonElement
 const lastSourceEl = document.getElementById('last-source') as HTMLElement
+const openInspectorBtn = document.getElementById(
+  'open-inspector',
+) as HTMLAnchorElement
 
 const STORAGE_KEY = 'linkguard:lastResult'
 
@@ -172,6 +188,27 @@ copyDefangedBtn.addEventListener('click', async () => {
   } catch {
     // Clipboard access denied — silently ignore.
   }
+})
+
+// ---------------------------------------------------------------------------
+// "Open Full Inspector" — opens the hosted web app in a new tab without
+// appending the inspected URL (zero-leak privacy).
+// ---------------------------------------------------------------------------
+
+async function openFullInspector(): Promise<void> {
+  try {
+    // chrome.tabs.create does not require the "tabs" permission; it only
+    // opens a tab — we never read inspected-tab properties here.
+    await chrome.tabs.create({ url: WEB_APP_URL })
+  } catch {
+    // Fallback for browsers/versions where tabs.create is unavailable.
+    window.open(WEB_APP_URL, '_blank')
+  }
+}
+
+openInspectorBtn.addEventListener('click', (e) => {
+  e.preventDefault()
+  void openFullInspector()
 })
 
 // Initialize

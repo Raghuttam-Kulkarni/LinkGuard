@@ -14,9 +14,12 @@ import { EvidenceCards } from '@/components/EvidenceCards';
 import { DnsLookup } from '@/components/DnsLookup';
 import { Header } from '@/components/Header';
 import { QrDecoder } from '@/components/QrDecoder';
+import { RecentScans } from '@/components/RecentScans';
 import { RiskBadge } from '@/components/RiskBadge';
+import { SafeReport } from '@/components/SafeReport';
 import { UrlComparison } from '@/components/UrlComparison';
 import { UrlInput } from '@/components/UrlInput';
+import { saveHistoryEntry } from '@/lib/history';
 
 const SAMPLE_LINKS = [
   {
@@ -55,6 +58,14 @@ export default function Page() {
       const next = scanURL(value);
       setResult(next);
       setDohHostname(next.parsed.host || null);
+      // Persist locally only — never uploaded.
+      void saveHistoryEntry({
+        input: value,
+        timestamp: Date.now(),
+        refanged: next.refanged,
+        score: next.score,
+        severity: next.severity,
+      });
       setScanning(false);
     },
     []
@@ -72,7 +83,7 @@ export default function Page() {
     : null;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
@@ -82,6 +93,8 @@ export default function Page() {
             QR code, to inspect it locally. All scanning happens in this tab.
           </p>
         </div>
+
+        <RecentScans onReload={handleScan} />
 
         <UrlInput onScan={handleScan} samples={SAMPLE_LINKS} />
 
@@ -94,6 +107,7 @@ export default function Page() {
             <div className="lg:col-span-4 space-y-4">
               <RiskBadge score={result.score} severity={result.severity} />
               <EvidenceCards rules={result.rules} />
+              <SafeReport result={result} />
             </div>
             <div className="lg:col-span-8 space-y-6">
               <UrlComparison
@@ -103,12 +117,12 @@ export default function Page() {
               />
               {result.redirectUnwrapped.unwrapped && (
                 <div
-                  className="rounded-lg border border-amber-100 bg-amber-50 p-3"
+                  className="rounded-lg border border-amber-100 dark:border-amber-900/30 bg-amber-50 dark:bg-amber-900/10 p-3"
                 >
-                  <p className="text-xs font-semibold text-amber-800 mb-1">
+                  <p className="text-xs font-semibold text-amber-800 dark:text-amber-400 mb-1">
                     Open-redirect chain followed
                   </p>
-                  <p className="text-xs text-amber-700 font-mono break-all">
+                  <p className="text-xs text-amber-700 dark:text-amber-400 font-mono break-all">
                     {result.redirectUnwrapped.chain.join(' &rarr; ')}
                   </p>
                 </div>
@@ -121,9 +135,9 @@ export default function Page() {
           </div>
         ) : (
           <div
-            className="mt-8 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-10 text-center"
+            className="mt-8 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 p-10 text-center"
           >
-            <p className="text-slate-500">
+            <p className="text-slate-500 dark:text-slate-400">
               Scan a URL or decode a QR code above to see the risk breakdown.
             </p>
           </div>

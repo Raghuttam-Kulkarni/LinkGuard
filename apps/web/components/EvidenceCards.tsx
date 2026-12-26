@@ -7,29 +7,29 @@ export function EvidenceCard({ item }: { item: RuleResult }) {
   return (
     <div
       className={`rounded-lg border p-3 transition-colors ${
-        triggered ? 'bg-red-50 border-red-200' : 'bg-slate-50 border-slate-200'
+        triggered ? 'bg-red-900/20 border-red-700' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
       }`}
     >
       <div className="flex items-start gap-2">
         <span
           className={`mt-0.5 h-2 w-2 rounded-full shrink-0 ${
-            triggered ? 'bg-red-500' : 'bg-slate-300'
+            triggered ? 'bg-red-500' : 'bg-slate-600 dark:bg-slate-500'
           }`}
           aria-hidden="true"
         />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-slate-900">{item.name}</p>
+          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{item.name}</p>
           {triggered && item.detail ? (
-            <p className="mt-1 text-sm text-slate-600">{item.detail}</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{item.detail}</p>
           ) : (
-            <p className="mt-1 text-sm text-slate-400">No evidence detected.</p>
+            <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">No evidence detected.</p>
           )}
         </div>
         <span
           className={`ml-2 shrink-0 px-2 py-0.5 rounded text-xs font-semibold ${
             triggered
-              ? 'bg-red-100 text-red-700 border border-red-200'
-              : 'bg-slate-100 text-slate-500 border border-slate-200'
+              ? 'bg-red-900/30 text-red-400 border border-red-700'
+              : 'bg-slate-700 dark:bg-slate-700/50 text-slate-400 dark:text-slate-500 border border-slate-700 dark:border-slate-600'
           }`}
         >
           {triggered ? '+' + item.weight : '—'}

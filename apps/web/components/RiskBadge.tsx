@@ -47,16 +47,16 @@ export function RiskBadge({
 }) {
   const variant = VARIANTS[severity];
   return (
-    <div className="flex items-center gap-3 px-3 py-2 rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="flex items-center gap-3 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
       <span
         className={`inline-flex h-2.5 w-2.5 rounded-full ${variant.dot}`}
         aria-hidden="true"
       />
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
           Risk score
         </p>
-        <p className="text-sm font-semibold text-slate-900">
+        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
           {score} / 100
         </p>
       </div>

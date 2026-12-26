@@ -39,8 +39,8 @@ function Column({
           {copied ? 'Copied!' : 'Copy'}
         </button>
       </div>
-      <div className="flex-1 min-w-0 rounded-lg border border-slate-200 bg-slate-100/60 p-3 overflow-hidden">
-        <p className="text-sm font-mono text-slate-700 break-all whitespace-pre-wrap">
+      <div className="flex-1 min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/60 dark:bg-slate-800/60 p-3 overflow-hidden">
+        <p className="text-sm font-mono text-slate-700 dark:text-slate-300 break-all whitespace-pre-wrap">
           {value || '—'}
         </p>
       </div>

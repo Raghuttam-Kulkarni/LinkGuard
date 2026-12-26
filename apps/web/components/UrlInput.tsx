@@ -32,9 +32,9 @@ export function UrlInput({
   );
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm">
       <div className="mb-4">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
           URL / defanged link
         </label>
         <textarea
@@ -43,7 +43,7 @@ export function UrlInput({
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
           rows={3}
-          className="w-full text-sm font-mono text-slate-900 rounded-lg border border-slate-300 p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+          className="w-full text-sm font-mono text-slate-900 dark:text-slate-100 rounded-lg border border-slate-300 dark:border-slate-600 p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
           placeholder="Paste a URL here, e.g. https://example.com/?utm_source=x&id=123
 or a defanged link like hxxps://evil[.]com"
           spellCheck={false}
@@ -54,27 +54,27 @@ or a defanged link like hxxps://evil[.]com"
         <button
           onClick={handleScan}
           disabled={!value.trim()}
-          className="flex-1 md:flex-auto rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 disabled:opacity-50 disabled:pointer-events-none transition-colors"
+          className="flex-1 md:flex-auto rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50 disabled:pointer-events-none transition-colors"
         >
           Scan link
         </button>
         <button
           onClick={() => setValue('')}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
+          className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
           title="Clear input"
         >
           Clear
         </button>
       </div>
       <div className="flex flex-wrap gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
           Try a sample:
         </span>
         {samples.map((sample) => (
           <button
             key={sample.label}
             onClick={() => setValue(sample.value)}
-            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+            className="rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
           >
             {sample.label}
           </button>

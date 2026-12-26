@@ -8,7 +8,7 @@ function Chip({ label, value }: { label: string; value: string }) {
       <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
         {label}
       </span>
-      <span className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-mono text-slate-700 shadow-sm">
+      <span className="rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-mono text-slate-700 dark:text-slate-300 shadow-sm">
         {value}
       </span>
     </div>

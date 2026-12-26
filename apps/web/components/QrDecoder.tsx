@@ -173,15 +173,15 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
   }, [handleFiles]);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm">
       <div className="mb-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-2">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 flex items-center gap-2">
           QR code decoder
           <span className="ml-auto text-xs font-normal text-slate-400">
             client-side only
           </span>
         </h3>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           Upload, drag &amp; drop, or paste ({'Ctrl+V'}) a QR image. It is
           decoded on an HTML5 canvas in this tab — no image ever leaves your
           browser.
@@ -193,8 +193,8 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
         onDrop={handleDrop}
         className={`rounded-lg border-2 p-8 text-center transition-colors cursor-pointer ${
           isDropActive
-            ? 'border-dashed border-blue-500 bg-blue-50'
-            : 'border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100'
+            ? 'border-dashed border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+            : 'border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/30 hover:bg-slate-100 dark:hover:bg-slate-800'
         }`}
       >
         <input
@@ -207,32 +207,32 @@ export function QrDecoder({ onDecoded }: QrDecoderProps) {
         />
         <canvas
           ref={previewCanvasRef}
-          className="max-w-[480px] max-h-[360px] rounded-lg border border-slate-200 bg-slate-100 shadow-sm mx-auto mb-3"
+          className="max-w-[480px] max-h-[360px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-sm mx-auto mb-3"
           style={{ display: preview ? 'block' : 'none' }}
         />
         <div className="flex flex-col items-center gap-3">
           <label
             htmlFor="qr-file"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer transition-colors"
           >
             Choose image
           </label>
           <button
             onClick={handlePasteButton}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
+            className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
             title="Paste image from clipboard"
           >
             Paste from clipboard
           </button>
-          <p className="text-xs text-slate-400">Drag &amp; drop an image here</p>
+          <p className="text-xs text-slate-400 dark:text-slate-500">Drag &amp; drop an image here</p>
         </div>
       </div>
       {lastDecoded && (
-        <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-3">
-          <p className="text-xs font-semibold text-blue-800 mb-1">
+        <div className="mt-4 rounded-lg border border-blue-200 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20 p-3">
+          <p className="text-xs font-semibold text-blue-800 dark:text-blue-400 mb-1">
             QR decoded to URL
           </p>
-          <p className="text-xs text-blue-700 font-mono break-all">
+          <p className="text-xs text-blue-700 dark:text-blue-400 font-mono break-all">
             {lastDecoded}
           </p>
         </div>
