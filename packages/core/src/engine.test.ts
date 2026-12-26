@@ -66,7 +66,8 @@ describe('normalizer', () => {
   });
 
   it('normalize refangs then decodes', () => {
-    expect(normalize('hxxps://evil[.]com%252F@x')).toBe('https://evil.com//@x');
+    // %252F -> %2F -> / gives a single path segment separator before "@x"
+    expect(normalize('hxxps://evil[.]com%252F@x')).toBe('https://evil.com/@x');
   });
 
   it('decodes homographs hidden behind percent-encoding', () => {
@@ -174,21 +175,21 @@ describe('heuristics', () => {
 
   it('flags the @ credential trick', () => {
     const parsed = parseURL('https://microsoft.com@evil.com/');
-    const [rule] = runHeuristics(parsed);
-    expect(rule.name).toBe('@ Credential Trick');
-    expect(rule.triggered).toBe(true);
-    expect(rule.detail).toContain('after @');
+    const rule = runHeuristics(parsed).find((r) => r.name === '@ Credential Trick');
+    expect(rule).toBeDefined();
+    expect(rule!.triggered).toBe(true);
+    expect(rule!.detail).toContain('after @');
   });
 
   it('flags raw IPv4 hosts', () => {
-    const [rule] = runHeuristics(host('127.0.0.1'));
-    expect(rule.name).toBe('IP-as-Host');
-    expect(rule.triggered).toBe(true);
+    const rule = runHeuristics(host('127.0.0.1')).find((r) => r.name === 'IP-as-Host');
+    expect(rule).toBeDefined();
+    expect(rule!.triggered).toBe(true);
   });
 
   it('flags decimal-encoded IP hosts (2130706433 = 127.0.0.1)', () => {
-    const [rule] = runHeuristics(host('2130706433'));
-    expect(rule.triggered).toBe(true);
+    const rule = runHeuristics(host('2130706433')).find((r) => r.name === 'IP-as-Host');
+    expect(rule?.triggered).toBe(true);
   });
 
   it('flags hex and octal IP encodings', () => {
@@ -204,17 +205,21 @@ describe('heuristics', () => {
   });
 
   it('flags excessive subdomains', () => {
-    const [rule] = runHeuristics(host('login.microsoft.com.security-check.xyz'));
-    expect(rule.name).toBe('Excessive Subdomains');
-    expect(rule.triggered).toBe(true);
-    expect(runHeuristics(host('www.example.com'))[4].triggered).toBe(false);
+    const rule = runHeuristics(host('login.microsoft.com.security-check.xyz')).find((r) => r.name === 'Excessive Subdomains');
+    expect(rule).toBeDefined();
+    expect(rule!.triggered).toBe(true);
+    expect(
+      runHeuristics(host('www.example.com')).find((r) => r.name === 'Excessive Subdomains')?.triggered
+    ).toBe(false);
   });
 
   it('flags high-abuse TLDs', () => {
-    const [rule] = runHeuristics(host('example.xyz'));
-    expect(rule.name).toBe('High-Abuse TLD');
-    expect(rule.triggered).toBe(true);
-    expect(runHeuristics(host('example.com'))[5].triggered).toBe(false);
+    const rule = runHeuristics(host('example.xyz')).find((r) => r.name === 'High-Abuse TLD');
+    expect(rule).toBeDefined();
+    expect(rule!.triggered).toBe(true);
+    expect(
+      runHeuristics(host('example.com')).find((r) => r.name === 'High-Abuse TLD')?.triggered
+    ).toBe(false);
   });
 
   it('flags URL shorteners, including subdomains of shortener domains', () => {
@@ -303,7 +308,8 @@ describe('engine (end-to-end)', () => {
     expect(result.redirectUnwrapped.url).toBe('https://bit.ly/xyz');
     expect(result.rules.some((r) => r.name === 'URL Shortener' && r.triggered)).toBe(true);
     expect(result.score).toBeGreaterThanOrEqual(15);
-    expect(result.severity).toBe('Low');
+    // 15 points < 20 -> Safe band per scorer.ts
+    expect(result.severity).toBe('Safe');
   });
 
   it('rates multiple combined red flags as High', () => {

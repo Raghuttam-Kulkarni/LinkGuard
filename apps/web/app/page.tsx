@@ -11,6 +11,7 @@ import { buildAnatomy } from '@/lib/url';
 import type { UrlAnatomy } from '@/lib/url';
 import { AnatomyChips } from '@/components/AnatomyChips';
 import { EvidenceCards } from '@/components/EvidenceCards';
+import { DnsLookup } from '@/components/DnsLookup';
 import { Header } from '@/components/Header';
 import { QrDecoder } from '@/components/QrDecoder';
 import { RiskBadge } from '@/components/RiskBadge';
@@ -41,6 +42,9 @@ export default function Page() {
   const [input, setInput] = useState('');
   const [result, setResult] = useState<ScanResult | null>(null);
   const [scanning, setScanning] = useState(false);
+  // Opt-in Cloudflare DoH lookups — strictly off by default (zero-upload default).
+  const [dohEnabled, setDohEnabled] = useState(false);
+  const [dohHostname, setDohHostname] = useState<string | null>(null);
 
   const handleScan = useCallback(
     (value: string) => {
@@ -48,7 +52,9 @@ export default function Page() {
       setScanning(true);
       // scanURL is 100% client-side: refangs, decodes, unwraps redirects,
       // runs heuristics and scores — nothing leaves the browser.
-      setResult(scanURL(value));
+      const next = scanURL(value);
+      setResult(next);
+      setDohHostname(next.parsed.host || null);
       setScanning(false);
     },
     []
@@ -67,7 +73,7 @@ export default function Page() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Header />
+      <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight">LinkGuard URL Inspector</h1>
@@ -108,6 +114,9 @@ export default function Page() {
                 </div>
               )}
               {anatomy && <AnatomyChips anatomy={anatomy} />}
+              {dohHostname && (
+                <DnsLookup hostname={dohHostname} enabled={dohEnabled} />
+              )}
             </div>
           </div>
         ) : (
