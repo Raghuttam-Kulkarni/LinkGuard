@@ -23,6 +23,18 @@ const OFFSCREEN_PATH = '/offscreen.html'
 const MENU_INSPECT_LINK = 'linkguard:inspect-link'
 const MENU_DECODE_QR = 'linkguard:decode-qr'
 
+// Threshold above which a link is considered risky and requires confirmation.
+// Scores > 20 trigger the warning; scores <= 20 pass through normally.
+const RISK_THRESHOLD = 20
+
+function severityFor(score: number): 'Safe' | 'Low' | 'Medium' | 'High' | 'Critical' {
+  if (score >= 80) return 'Critical'
+  if (score >= 60) return 'High'
+  if (score >= 40) return 'Medium'
+  if (score >= 20) return 'Low'
+  return 'Safe'
+}
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -192,3 +204,40 @@ async function handleAllowOnce(
     // window.location.href — nothing to do here.
   }
 }
+
+// ---------------------------------------------------------------------------
+// Address-bar / direct navigation interception via webNavigation
+// ---------------------------------------------------------------------------
+
+chrome.webNavigation.onBeforeNavigate.addListener(
+  async (details) => {
+    // Only handle main-frame navigations; ignore subframes/iframes.
+    if (details.frameId !== 0) return
+
+    const url = details.url
+    if (!url) return
+
+    // Never redirect the warning page itself (would cause a redirect loop).
+    if (url.includes('warning.html')) return
+
+    // Accept only http and https URLs.
+    if (!url.startsWith('http://') && !url.startsWith('https://')) return
+
+    const result = scanURL(url)
+    if (result.score <= RISK_THRESHOLD) return
+
+    const severity = severityFor(result.score)
+    const triggeredRules = result.rules.filter((r: { triggered: boolean }) => r.triggered).map((r) => r.name)
+    const params = new URLSearchParams({
+      url: url,
+      score: String(result.score),
+      severity: severity,
+      rules: triggeredRules.join('|'),
+    })
+
+    await chrome.tabs.update(details.tabId, {
+      url: `/warning.html?${params.toString()}`,
+    })
+  },
+  { url: [{ schemes: ['http', 'https'] }] },
+)

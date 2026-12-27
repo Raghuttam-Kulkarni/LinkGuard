@@ -19,7 +19,8 @@
  */
 
 // Threshold above which a link is considered risky and requires confirmation.
-const RISK_THRESHOLD = 40;
+// Scores > 20 trigger the warning overlay; scores <= 20 pass through normally.
+const RISK_THRESHOLD = 20;
 
 const PUNYCODE_PREFIX = 'xn--';
 const HIGH_ABUSE_TLDS = new Set([
@@ -497,7 +498,7 @@ function showRiskDialog(url: string, triggered: RuleResult[]): Promise<boolean> 
         <path d="M13.07 17.07l-1.69-1.69a1.09 1.09 0 0 0-1.76 0l-1.69 1.69a1.09 1.09 0 0 0 1.76 1.76l1.69-1.69a1.09 1.09 0 0 1 1.76 0l1.69 1.69a1.09 1.09 0 0 0 1.76 0l1.69-1.69a1.09 1.09 0 0 0 0-1.76z" />
       </svg>
       <span id="lg-dialog-score-val">${clamped}</span>
-      <span id="lg-dialog-score-lbl">${clamped >= 60 ? '% RISK · CRITICAL' : clamped >= 40 ? '% RISK · SUSPICIOUS' : '% RISK'}</span>
+      <span id="lg-dialog-score-lbl">${clamped >= 60 ? '% RISK · CRITICAL' : clamped > 20 ? '% RISK · SUSPICIOUS' : '% RISK'}</span>
     `;
     const scoreSub = document.createElement('p');
     scoreSub.id = 'lg-dialog-sub';
@@ -641,7 +642,7 @@ function handleLinkClick(event: MouseEvent): void {
   }
 
   const result = scanURL(link.href);
-  if (result.safe || result.score < RISK_THRESHOLD) return;
+  if (result.safe || result.score <= RISK_THRESHOLD) return;
 
   // Intercept all clicks on risky links and confirm with the user.
   event.preventDefault();

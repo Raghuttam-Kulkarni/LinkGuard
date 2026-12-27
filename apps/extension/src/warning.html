@@ -165,6 +165,11 @@
         scoreLabel.textContent = '% RISK';
       }
 
+      // Apply amber accent color to Low/Medium severity labels
+      if (severity === 'Low' || severity === 'Medium') {
+        scoreLabel.style.color = '#8a6c4b';
+      }
+
       scoreValue.textContent = score;
       urlValue.textContent = url;
 
