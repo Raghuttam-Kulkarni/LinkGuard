@@ -67,21 +67,21 @@ html, body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.20;
+  opacity: 0.30;
   overflow: hidden;
 }
 
 /* Radiating horizontal traces (top & bottom) */
-.pcb-h { stroke: var(--trace-slate); stroke-width: 1.1; fill: none; opacity: 0.22; }
+.pcb-h { stroke: var(--trace-slate); stroke-width: 1.2; fill: none; opacity: 0.30; }
 
 /* Radiating vertical traces (left & right) */
-.pcb-v { stroke: var(--trace-bronze); stroke-width: 1.1; fill: none; opacity: 0.18; }
+.pcb-v { stroke: var(--trace-bronze); stroke-width: 1.2; fill: none; opacity: 0.28; }
 
 /* Diagonal corner traces */
-.pcb-d { stroke: var(--trace-slate); stroke-width: 1; fill: none; opacity: 0.15; }
+.pcb-d { stroke: var(--trace-slate); stroke-width: 1; fill: none; opacity: 0.25; }
 
 /* Small hollow pads/nodes */
-.pcb-pad { fill: none; stroke: var(--trace-bronze); stroke-width: 1; opacity: 0.25; }
+.pcb-pad { fill: none; stroke: var(--trace-bronze); stroke-width: 1; opacity: 0.35; }
 
 /* ---------------------------------------------------------------- */
 /* Decorative background details (QR matrices, barcodes, brackets)  */
@@ -102,9 +102,48 @@ html, body {
   stroke: var(--trace-slate);
 }
 
-.decorative.barcode { stroke: var(--trace-slate); }
-.decorative.qr { stroke: var(--trace-slate); }
-.decorative.bracket { stroke: var(--trace-slate); stroke-width: 1.2; }
+.decorative.barcode {
+  stroke: var(--trace-slate);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+}
+.decorative.qr {
+  stroke: var(--trace-slate);
+  width: 60px;
+  height: 60px;
+}
+.decorative.qr:nth-of-type(1) {
+  top: 70px;
+  right: 70px;
+}
+.decorative.qr:nth-of-type(2) {
+  bottom: 70px;
+  left: 70px;
+}
+.decorative.bracket {
+  stroke: var(--trace-slate);
+  stroke-width: 1.2;
+  width: 60px;
+  height: 60px;
+}
+.decorative.bracket:nth-of-type(1) {
+  top: 0;
+  left: 0;
+}
+.decorative.bracket:nth-of-type(2) {
+  top: 0;
+  right: 0;
+}
+.decorative.bracket:nth-of-type(3) {
+  bottom: 0;
+  left: 0;
+}
+.decorative.bracket:nth-of-type(4) {
+  bottom: 0;
+  right: 0;
+}
 
 /* ---------------------------------------------------------------- */
 /* Warning card                                                     */

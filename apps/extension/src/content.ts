@@ -183,23 +183,61 @@ const DIALOG_CSS = `
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.20;
+  opacity: 0.30;
   overflow: hidden;
 }
-#lg-dialog-pcb line { stroke-width: 1.1; fill: none; }
-#lg-dialog-pcb .pcb-h { stroke: #334155; opacity: 0.22; }
-#lg-dialog-pcb .pcb-v { stroke: #8a6c4b; opacity: 0.18; }
-#lg-dialog-pcb .pcb-d { stroke: #334155; stroke-width: 1; opacity: 0.15; }
-#lg-dialog-pcb .pcb-pad { fill: none; stroke: #8a6c4b; stroke-width: 1; opacity: 0.25; }
+#lg-dialog-pcb line { stroke-width: 1.2; fill: none; }
+#lg-dialog-pcb .pcb-h { stroke: #334155; opacity: 0.30; }
+#lg-dialog-pcb .pcb-v { stroke: #8a6c4b; opacity: 0.28; }
+#lg-dialog-pcb .pcb-d { stroke: #334155; stroke-width: 1; opacity: 0.25; }
+#lg-dialog-pcb .pcb-pad { fill: none; stroke: #8a6c4b; stroke-width: 1; opacity: 0.35; }
 #lg-dialog-decor {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.08;
+  opacity: 0.10;
   overflow: hidden;
 }
 #lg-dialog-decor svg { fill: none; stroke: #334155; }
+#lg-dialog-decor .barcode {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+}
+#lg-dialog-decor .qr {
+  width: 60px;
+  height: 60px;
+}
+#lg-dialog-decor .qr-1 {
+  top: 70px;
+  right: 70px;
+}
+#lg-dialog-decor .qr-2 {
+  bottom: 70px;
+  left: 70px;
+}
+#lg-dialog-decor .bracket {
+  width: 60px;
+  height: 60px;
+}
+#lg-dialog-decor .bracket-1 {
+  top: 0;
+  left: 0;
+}
+#lg-dialog-decor .bracket-2 {
+  top: 0;
+  right: 0;
+}
+#lg-dialog-decor .bracket-3 {
+  bottom: 0;
+  left: 0;
+}
+#lg-dialog-decor .bracket-4 {
+  bottom: 0;
+  right: 0;
+}
 #lg-dialog-card {
   position: relative;
   z-index: 20;
@@ -393,7 +431,7 @@ function showRiskDialog(url: string, triggered: RuleResult[]): Promise<boolean> 
     const pcb = document.createElement('div');
     pcb.id = 'lg-dialog-pcb';
     pcb.innerHTML = `
-      <svg viewBox="0 0 1000 700" preserveAspectRatio="none">
+      <svg viewBox="0 0 1000 700" width="100%" height="100%" preserveAspectRatio="none">
         <line class="pcb-h" x1="480" y1="60" x2="520" y2="0" />
         <line class="pcb-h" x1="440" y1="80" x2="560" y2="0" />
         <line class="pcb-h" x1="400" y1="100" x2="600" y2="0" />
@@ -426,7 +464,7 @@ function showRiskDialog(url: string, triggered: RuleResult[]): Promise<boolean> 
     const decor = document.createElement('div');
     decor.id = 'lg-dialog-decor';
     decor.innerHTML = `
-      <svg class="barcode" viewBox="0 0 100 10" preserveAspectRatio="none">
+      <svg class="barcode" viewBox="0 0 100 10" width="100%" height="18px" preserveAspectRatio="none">
         <rect x="0" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
         <rect x="4" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
         <rect x="8" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
@@ -453,7 +491,7 @@ function showRiskDialog(url: string, triggered: RuleResult[]): Promise<boolean> 
         <rect x="92" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
         <rect x="96" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
       </svg>
-      <svg class="qr" viewBox="0 0 24 24">
+      <svg class="qr qr-1" viewBox="0 0 24 24" width="60px" height="60px">
         <rect x="2" y="2" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
         <rect x="4" y="4" width="2" height="2" fill="currentColor" />
         <rect x="16" y="2" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
@@ -461,14 +499,22 @@ function showRiskDialog(url: string, triggered: RuleResult[]): Promise<boolean> 
         <rect x="2" y="16" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
         <rect x="4" y="18" width="2" height="2" fill="currentColor" />
       </svg>
-      <svg class="qr" viewBox="0 0 24 24">
+      <svg class="qr qr-2" viewBox="0 0 24 24" width="60px" height="60px">
         <rect x="2" y="2" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
         <rect x="4" y="4" width="2" height="2" fill="currentColor" />
       </svg>
-      <svg class="bracket" viewBox="0 0 40 40">
+      <svg class="bracket bracket-1" viewBox="0 0 40 40" width="60px" height="60px">
         <path d="M10 2 L2 2 L2 10" />
         <path d="M30 2 L38 2 L38 10" />
+      </svg>
+      <svg class="bracket bracket-2" viewBox="0 0 40 40" width="60px" height="60px">
+        <path d="M30 2 L38 2 L38 10" />
+      </svg>
+      <svg class="bracket bracket-3" viewBox="0 0 40 40" width="60px" height="60px">
         <path d="M10 38 L2 38 L2 30" />
+        <path d="M30 38 L38 38 L38 30" />
+      </svg>
+      <svg class="bracket bracket-4" viewBox="0 0 40 40" width="60px" height="60px">
         <path d="M30 38 L38 38 L38 30" />
       </svg>
     `;
