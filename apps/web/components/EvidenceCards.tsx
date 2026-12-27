@@ -5,7 +5,7 @@ export function EvidenceCards({ rules }: { rules: RuleResult[] }) {
   return (
     <section>
       <h3 className="mb-3 text-xs font-semibold text-slate-200">Rule Breakdown <span className="ml-1 font-normal text-slate-500">({triggered.length} triggered)</span></h3>
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-6">
         {rules.map((rule, index) => <article key={`${index}-${rule.name}`} className={`min-w-0 rounded-xl border p-3 ${rule.triggered ? 'theme-rule-triggered' : 'theme-rule-clean'}`}>
           <div className="flex items-start gap-2">
             <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${rule.triggered ? 'bg-orange-400' : 'bg-emerald-400'}`} />

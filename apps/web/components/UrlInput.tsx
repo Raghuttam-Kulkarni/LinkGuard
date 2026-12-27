@@ -21,7 +21,8 @@ export function UrlInput({ onScan, onPasteQr, samples }: { onScan: (value: strin
   };
   const pasteQr = async () => setClipboardStatus(await onPasteQr());
   return (
-    <section className="theme-card print-hidden mx-auto max-w-5xl rounded-2xl border p-4 shadow-xl shadow-black/10 sm:p-5">
+    <section id="command-center" className="theme-card print-hidden scroll-mt-28 rounded-2xl border p-4 shadow-sm shadow-black/10 sm:p-5">
+      <h2 className="mb-3 text-sm font-semibold text-slate-100">Input Command Center</h2>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <label htmlFor="url-input" className="sr-only">URL or defanged text</label>
         <span className="hidden pl-1 text-lg text-slate-500 sm:block" aria-hidden="true">↗</span>
