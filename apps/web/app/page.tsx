@@ -10,6 +10,7 @@ import { Header } from '@/components/Header';
 import { QrDecoder } from '@/components/QrDecoder';
 import { RecentScans } from '@/components/RecentScans';
 import { RiskBadge } from '@/components/RiskBadge';
+import { CyberBackdrop } from '@/components/CyberBackdrop';
 import { SafeReport } from '@/components/SafeReport';
 import { UrlInput } from '@/components/UrlInput';
 import { saveHistoryEntry } from '@/lib/history';
@@ -46,6 +47,24 @@ function CopyDefangedButton({ value }: { value: string }) {
 export default function Page() {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [dohEnabled, setDohEnabled] = useState(false);
+  const [qrClipboardFile, setQrClipboardFile] = useState<File | null>(null);
+
+  const pasteQrFromClipboard = useCallback(async () => {
+    try {
+      if (!navigator.clipboard?.read) return 'Clipboard image access is unavailable in this browser.';
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const type = item.types.find((candidate) => candidate.startsWith('image/'));
+        if (type) {
+          setQrClipboardFile(new File([await item.getType(type)], 'clipboard-qr-image', { type }));
+          return 'QR image queued for local decoding.';
+        }
+      }
+      return 'No image found in clipboard. Copy a QR image first.';
+    } catch {
+      return 'Clipboard access was denied or unavailable.';
+    }
+  }, []);
 
   const handleScan = useCallback((value: string) => {
     const next = scanURL(value);
@@ -62,6 +81,7 @@ export default function Page() {
 
   return (
     <div className="theme-page">
+      <CyberBackdrop />
       <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
       <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-36 sm:px-6 sm:pt-24 lg:px-8">
         <section className="mb-7 text-center">
@@ -70,15 +90,15 @@ export default function Page() {
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-400">Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.</p>
         </section>
 
-        <UrlInput onScan={handleScan} samples={SAMPLE_LINKS} />
+        <UrlInput onScan={handleScan} onPasteQr={pasteQrFromClipboard} samples={SAMPLE_LINKS} />
 
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
           <aside className="space-y-4 lg:col-span-4">
-            <QrDecoder onDecoded={handleScan} />
+            <QrDecoder onDecoded={handleScan} pendingFile={qrClipboardFile} />
             <RecentScans onReload={handleScan} />
           </aside>
 
-          <section className="theme-card overflow-hidden rounded-2xl border shadow-2xl shadow-black/10 lg:col-span-8">
+          <section className="theme-card overflow-hidden rounded-2xl border shadow-sm shadow-black/10 lg:col-span-8">
             <header className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
               <div>
                 <h2 className="text-sm font-semibold text-slate-100">Live Inspection Results</h2>
@@ -102,7 +122,7 @@ export default function Page() {
                   {result.redirectUnwrapped.unwrapped && <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[10px] font-medium text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">Redirect unwrapped locally</span>}
                 </div>}
                 <div className="grid gap-4 xl:grid-cols-[.9fr_1.1fr]">
-                  <div className="theme-raised flex items-center gap-4 rounded-xl border p-4">
+                  <div className="theme-raised flex flex-col items-center gap-2 rounded-xl border p-4 sm:flex-row sm:gap-4">
                     <RiskBadge score={result.score} severity={result.severity} />
                     <div className="min-w-0">
                       <p className="text-xs text-slate-400">Overall Risk Score</p>

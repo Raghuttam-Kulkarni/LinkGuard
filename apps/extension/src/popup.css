@@ -41,6 +41,24 @@ body {
   padding: 14px;
 }
 
+#speedometer { display: flex; justify-content: center; width: 100%; padding: 4px 0 8px; }
+.lg-speedometer { --meter-color: #10b981; width: min(100%, 250px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lg-speedometer--suspicious { --meter-color: #d99b16; }
+.lg-speedometer--high { --meter-color: #e5484d; }
+.lg-speedometer__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lg-speedometer__track, .lg-speedometer__arc { fill: none; stroke-width: 9; stroke-linecap: round; }
+.lg-speedometer__track { stroke: #cbd5e1; }
+.lg-speedometer__arc { stroke: url(#lg-speedometer-gradient); }
+.lg-speedometer__tick { fill: none; stroke: #64748b; stroke-width: 1.5; stroke-linecap: round; }
+.lg-speedometer__needle { color: var(--meter-color); transform: rotate(var(--needle-angle)); transform-box: view-box; transform-origin: 100px 100px; animation: lg-needle-sweep 900ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lg-needle-sweep { from { transform: rotate(-90deg); } to { transform: rotate(var(--needle-angle)); } }
+.lg-speedometer__needle path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.lg-speedometer__needle circle { fill: currentColor; stroke: #fff; stroke-width: 2; }
+.lg-speedometer__reading { display: flex; flex-direction: column; align-items: center; margin-top: -5px; }
+.lg-speedometer__reading strong { color: var(--meter-color); font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -.035em; }
+.lg-speedometer__reading span { margin-top: 3px; color: var(--meter-color); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+@media (prefers-reduced-motion: reduce) { .lg-speedometer__needle { animation: none; } }
+
 .header {
   display: flex;
   align-items: center;

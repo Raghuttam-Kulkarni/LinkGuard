@@ -9,6 +9,7 @@
  */
 
 import { scanURL, type ScanResult } from '@linkguard/core'
+import { speedometerMarkup } from '../../../shared/speedometer'
 
 // ---------------------------------------------------------------------------
 // Configuration
@@ -34,6 +35,7 @@ const resultCard = document.getElementById('result-card') as HTMLElement
 const emptyState = document.getElementById('empty-state') as HTMLElement
 const sourceBadge = document.getElementById('source-badge') as HTMLElement
 const scoreEl = document.getElementById('score') as HTMLElement
+const speedometerEl = document.getElementById('speedometer') as HTMLElement
 const severityEl = document.getElementById('severity') as HTMLElement
 const evidenceList = document.getElementById('evidence-list') as HTMLElement
 const cleanedUrlEl = document.getElementById('cleaned-url') as HTMLElement
@@ -103,6 +105,7 @@ function render(stored: StoredResult): void {
 
   // Score + severity
   scoreEl.textContent = `${scanResult.score} / 100`
+  speedometerEl.innerHTML = speedometerMarkup(scanResult.score, scanResult.severity)
   severityEl.textContent = scanResult.severity
   severityEl.className = severityClass(scanResult.severity)
 

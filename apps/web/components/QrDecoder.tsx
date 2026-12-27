@@ -5,7 +5,7 @@ import { decodeQR } from '@/lib/qr';
 
 type DecodeStatus = 'idle' | 'decoding' | 'not-found' | 'decoded' | 'scanned' | 'error';
 
-export function QrDecoder({ onDecoded }: { onDecoded: (data: string) => void }) {
+export function QrDecoder({ onDecoded, pendingFile }: { onDecoded: (data: string) => void; pendingFile?: File | null }) {
   const [isDropActive, setIsDropActive] = useState(false);
   const [status, setStatus] = useState<DecodeStatus>('idle');
   const [decodedUrl, setDecodedUrl] = useState<string | null>(null);
@@ -19,6 +19,7 @@ export function QrDecoder({ onDecoded }: { onDecoded: (data: string) => void }) 
     objectUrls.current.forEach((url) => URL.revokeObjectURL(url));
     objectUrls.current.clear();
   }, []);
+
 
   const decodeImageFile = useCallback((file: File) => {
     if (!file.type.startsWith('image/')) {
@@ -82,6 +83,10 @@ export function QrDecoder({ onDecoded }: { onDecoded: (data: string) => void }) 
       setDecodedUrl(null);
     }
   }, [decodeImageFile]);
+
+  useEffect(() => {
+    if (pendingFile) decodeImageFile(pendingFile);
+  }, [pendingFile, decodeImageFile]);
 
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {

@@ -19,6 +19,10 @@ html {
   --text-muted: #94a3b8;
   --text-subtle: #64748b;
   --gauge-track: #26334a;
+  --tech-grid: rgb(96 165 250 / 11%);
+  --tech-trace: rgb(56 189 248 / 18%);
+  --tech-code: rgb(100 116 139 / 16%);
+  --tech-mark: rgb(56 189 248 / 24%);
 }
 
 html[data-theme='light'] {
@@ -37,6 +41,10 @@ html[data-theme='light'] {
   --text-muted: #475569;
   --text-subtle: #64748b;
   --gauge-track: #cbd5e1;
+  --tech-grid: rgb(37 99 235 / 16%);
+  --tech-trace: rgb(8 145 178 / 25%);
+  --tech-code: rgb(51 65 85 / 24%);
+  --tech-mark: rgb(8 145 178 / 32%);
 }
 
 body {
@@ -46,7 +54,16 @@ body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.theme-page { min-height: 100vh; background: var(--page); color: var(--text-primary); }
+.theme-page { position: relative; isolation: isolate; min-height: 100vh; background: var(--page); color: var(--text-primary); }
+.tech-backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.tech-backdrop svg { display: block; width: 100%; height: 100%; }
+.tech-backdrop__grid { fill: url(#linkguard-tech-grid); }
+.tech-backdrop__grid-line { stroke: var(--tech-grid); stroke-width: 1; }
+.tech-backdrop__traces { fill: none; stroke: var(--tech-trace); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.tech-backdrop__nodes { fill: var(--page); stroke: var(--tech-trace); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tech-backdrop__binary { fill: var(--tech-code); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 2px; }
+.tech-backdrop__bars { fill: var(--tech-mark); }
+.theme-page > header, .theme-page > main { position: relative; z-index: 1; }
 .theme-header { background: var(--header); border-color: var(--border); }
 .theme-card { background: var(--surface); border-color: var(--border); }
 .theme-raised { background: var(--surface-raised); border-color: var(--border); }
@@ -58,6 +75,24 @@ body {
 .theme-rule-triggered { background: color-mix(in srgb, #f97316 7%, var(--surface)); border-color: color-mix(in srgb, #f97316 30%, var(--border)); }
 .theme-alert-warning { background: color-mix(in srgb, #f59e0b 9%, var(--surface)); border-color: color-mix(in srgb, #f59e0b 35%, var(--border)); }
 .theme-alert-safe { background: color-mix(in srgb, #10b981 8%, var(--surface)); border-color: color-mix(in srgb, #10b981 32%, var(--border)); }
+.theme-page > header { z-index: 50; }
+.speedometer-host { display: flex; justify-content: center; width: 100%; }
+.lg-speedometer { --meter-color: #10b981; width: min(100%, 260px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lg-speedometer--suspicious { --meter-color: #d99b16; }
+.lg-speedometer--high { --meter-color: #e5484d; }
+.lg-speedometer__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lg-speedometer__track, .lg-speedometer__arc { fill: none; stroke-width: 9; stroke-linecap: round; }
+.lg-speedometer__track { stroke: var(--gauge-track); }
+.lg-speedometer__arc { stroke: url(#lg-speedometer-gradient); }
+.lg-speedometer__tick { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-linecap: round; }
+.lg-speedometer__needle { color: var(--meter-color); transform: rotate(var(--needle-angle)); transform-box: view-box; transform-origin: 100px 100px; animation: lg-needle-sweep 900ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lg-needle-sweep { from { transform: rotate(-90deg); } to { transform: rotate(var(--needle-angle)); } }
+.lg-speedometer__needle path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.lg-speedometer__needle circle { fill: currentColor; stroke: var(--surface); stroke-width: 2; }
+.lg-speedometer__reading { display: flex; flex-direction: column; align-items: center; margin-top: -5px; }
+.lg-speedometer__reading strong { color: var(--meter-color); font-size: clamp(1.65rem, 4vw, 2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.035em; }
+.lg-speedometer__reading span { margin-top: 3px; color: var(--meter-color); font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
+@media (prefers-reduced-motion: reduce) { .lg-speedometer__needle { animation: none; } }
 .report-dialog { max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
 
 html[data-theme='light'] .theme-page [class*='text-white'],
