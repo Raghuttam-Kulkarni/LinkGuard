@@ -41,10 +41,10 @@ html[data-theme='light'] {
   --text-muted: #475569;
   --text-subtle: #64748b;
   --gauge-track: #cbd5e1;
-  --tech-grid: rgb(37 99 235 / 16%);
-  --tech-trace: rgb(8 145 178 / 25%);
-  --tech-code: rgb(51 65 85 / 24%);
-  --tech-mark: rgb(8 145 178 / 32%);
+  --tech-grid: rgb(37 99 235 / 19%);
+  --tech-trace: rgb(8 145 178 / 30%);
+  --tech-code: rgb(51 65 85 / 28%);
+  --tech-mark: rgb(8 145 178 / 38%);
 }
 
 body {
