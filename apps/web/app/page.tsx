@@ -65,7 +65,7 @@ export default function Page() {
       <Header dohEnabled={dohEnabled} onDohToggle={setDohEnabled} />
       <main id="main" className="mx-auto max-w-6xl px-4 pb-12 pt-36 sm:px-6 sm:pt-24 lg:px-8">
         <section className="mb-7 text-center">
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-[.22em] text-blue-400">Private by design · analyzed in this tab</div>
+          <div className="mb-2 inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[.22em] text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.35)]"><svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3 20 6v5c0 5-3.5 8.4-8 10-4.5-1.6-8-5-8-10V6l8-3Z" /></svg><span>BE SECURE • STAY PRIVATE • INSPECT LOCALLY</span></div>
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">LinkGuard URL Inspector</h1>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-400">Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.</p>
         </section>
