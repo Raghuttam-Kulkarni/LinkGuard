@@ -80,8 +80,8 @@ export default function Page() {
           <section className="lg:col-span-6">
             <div className="mb-4">
               <div className="mb-2 inline-flex items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-[.18em] text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.35)]"><svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3 20 6v5c0 5-3.5 8.4-8 10-4.5-1.6-8-5-8-10V6l8-3Z" /></svg><span>BE SECURE • STAY PRIVATE • INSPECT LOCALLY</span></div>
-              <h1 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">LinkGuard URL Inspector</h1>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.</p>
+              <h1 className="max-w-xl text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[2.55rem]">Inspect Any Link &amp; QR Code.<br /><span className="bg-gradient-to-r from-indigo-500 to-cyan-500 bg-clip-text text-transparent">Done 100% Locally.</span></h1>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">Analyze suspicious, defanged, or obfuscated URLs instantly inside your browser. URL scans stay local; live DNS lookups are opt-in.</p>
             </div>
             <UrlInput onScan={handleScan} onPasteQr={pasteQrFromClipboard} samples={SAMPLE_LINKS} />
           </section>
@@ -107,10 +107,11 @@ export default function Page() {
                 <div className="flex items-center gap-2"><span className={topRule ? 'text-amber-500' : 'text-emerald-500'} aria-hidden="true">{topRule ? '⚠' : '✓'}</span><p className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100">{topRule ? `${topRule.name} Detected` : 'No high-signal deception detected'}</p>{topRule && <span className="rounded-full bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300">+{topRule.weight} pts</span>}</div>
                 {topRule && <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">{topRule.detail}</p>}
               </div>
-              <div id="rule-breakdown" className="mt-5 scroll-mt-28"><EvidenceCards rules={result.rules} /></div>
             </div>}
           </section>
         </div>
+
+        {result && <div id="rule-breakdown" className="mt-6 scroll-mt-28"><EvidenceCards rules={result.rules} /></div>}
 
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
           <aside className="space-y-4 lg:col-span-4">

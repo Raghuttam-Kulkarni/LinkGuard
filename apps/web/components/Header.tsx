@@ -21,6 +21,7 @@ export function Header({ dohEnabled, onDohToggle }: { dohEnabled: boolean; onDoh
           <a href="https://github.com/Raghuttam-Kulkarni/LinkGuard#readme" target="_blank" rel="noreferrer" className="hidden rounded-md px-2.5 py-1.5 text-slate-500 transition hover:bg-blue-500/10 hover:text-blue-500 md:inline-flex">Docs</a>
         </nav>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2 sm:ml-0 sm:gap-2.5">
+          <a href="https://github.com/Raghuttam-Kulkarni/LinkGuard#load-the-unpacked-extension" target="_blank" rel="noreferrer" className="rounded-lg bg-gradient-to-r from-indigo-600 to-cyan-500 px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 sm:px-3.5 sm:text-[11px]">Add to Chrome / Edge</a>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-100 px-2.5 py-1.5 text-[10px] font-semibold text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300"><span className="h-1.5 w-1.5 rounded-full bg-amber-500 dark:bg-amber-400" />Local-Only Mode: ON</span>
           <div className="group relative">
             <label className="flex cursor-pointer items-center gap-2 text-[10px] text-slate-300">

@@ -3,18 +3,18 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'LinkGuard URL Inspector | LinkGuard Local',
-  description: 'Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.',
+  title: 'Inspect Any Link & QR Code | LinkGuard Local',
+  description: 'Analyze suspicious, defanged, or obfuscated URLs in your browser. URL scans stay local; live DNS lookups are opt-in.',
   openGraph: {
-    title: 'LinkGuard URL Inspector | LinkGuard Local',
-    description: 'Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.',
+    title: 'Inspect Any Link & QR Code | LinkGuard Local',
+    description: 'Analyze suspicious, defanged, or obfuscated URLs in your browser. URL scans stay local; live DNS lookups are opt-in.',
     siteName: 'LinkGuard Local',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'LinkGuard URL Inspector | LinkGuard Local',
-    description: 'Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.',
+    title: 'Inspect Any Link & QR Code | LinkGuard Local',
+    description: 'Analyze suspicious, defanged, or obfuscated URLs in your browser. URL scans stay local; live DNS lookups are opt-in.',
   },
 };
 
