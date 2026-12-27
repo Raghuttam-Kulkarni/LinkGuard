@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkGuard · Local Warning</title>
+  <link rel="stylesheet" href="./warning.css" />
+</head>
+<body>
+  <div class="warning-page">
+    <div class="vignette"></div>
+
+    <!-- PCB / chip circuit traces radiating outward -->
+    <div class="pcb-traces">
+      <svg viewBox="0 0 1000 700" preserveAspectRatio="none">
+        <!-- Top radiating traces -->
+        <line class="pcb-h" x1="480" y1="60" x2="520" y2="0" />
+        <line class="pcb-h" x1="440" y1="80" x2="560" y2="0" />
+        <line class="pcb-h" x1="400" y1="100" x2="600" y2="0" />
+        <line class="pcb-h" x1="350" y1="130" x2="650" y2="0" />
+        <!-- Bottom radiating traces -->
+        <line class="pcb-h" x1="480" y1="640" x2="520" y2="700" />
+        <line class="pcb-h" x1="440" y1="620" x2="560" y2="700" />
+        <line class="pcb-h" x1="400" y1="600" x2="600" y2="700" />
+        <line class="pcb-h" x1="350" y1="570" x2="650" y2="700" />
+        <!-- Left radiating traces -->
+        <line class="pcb-v" x1="0" y1="340" x2="60" y2="300" />
+        <line class="pcb-v" x1="0" y1="360" x2="60" y2="400" />
+        <line class="pcb-v" x1="0" y1="320" x2="80" y2="280" />
+        <line class="pcb-v" x1="0" y1="380" x2="80" y2="420" />
+        <!-- Right radiating traces -->
+        <line class="pcb-v" x1="940" y1="340" x2="1000" y2="300" />
+        <line class="pcb-v" x1="940" y1="360" x2="1000" y2="400" />
+        <line class="pcb-v" x1="920" y1="320" x2="1000" y2="280" />
+        <line class="pcb-v" x1="920" y1="380" x2="1000" y2="420" />
+        <!-- Diagonal corner traces -->
+        <line class="pcb-d" x1="120" y1="120" x2="40" y2="40" />
+        <line class="pcb-d" x1="880" y1="120" x2="960" y2="40" />
+        <line class="pcb-d" x1="120" y1="580" x2="40" y2="660" />
+        <line class="pcb-d" x1="880" y1="580" x2="960" y2="660" />
+        <!-- Hollow circular pads/nodes -->
+        <circle class="pcb-pad" cx="500" cy="350" r="2" />
+        <circle class="pcb-pad" cx="180" cy="80" r="1.5" />
+        <circle class="pcb-pad" cx="820" cy="80" r="1.5" />
+        <circle class="pcb-pad" cx="180" cy="620" r="1.5" />
+        <circle class="pcb-pad" cx="820" cy="620" r="1.5" />
+      </svg>
+    </div>
+
+    <!-- Decorative background details -->
+    <div class="decoratives">
+      <svg class="decorative barcode" viewBox="0 0 100 10" preserveAspectRatio="none">
+        <rect x="0" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="4" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="8" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="12" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="16" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="20" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="24" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="28" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="32" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="36" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="40" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="44" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="48" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="52" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="56" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="60" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="64" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="68" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="72" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="76" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="80" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="84" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="88" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="92" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+        <rect x="96" y="0" width="2" height="10" stroke="currentColor" stroke-width="2" />
+      </svg>
+      <svg class="decorative qr" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+        <rect x="4" y="4" width="2" height="2" fill="currentColor" />
+        <rect x="16" y="2" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+        <rect x="18" y="4" width="2" height="2" fill="currentColor" />
+        <rect x="2" y="16" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+        <rect x="4" y="18" width="2" height="2" fill="currentColor" />
+      </svg>
+      <svg class="decorative qr" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+        <rect x="4" y="4" width="2" height="2" fill="currentColor" />
+      </svg>
+      <!-- Corner framing brackets -->
+      <svg class="decorative bracket" viewBox="0 0 40 40">
+        <path d="M10 2 L2 2 L2 10" />
+        <path d="M30 2 L38 2 L38 10" />
+        <path d="M10 38 L2 38 L2 30" />
+        <path d="M30 38 L38 38 L38 30" />
+      </svg>
+    </div>
+
+    <div class="warning-card" id="warning-card">
+      <header class="warning-header">
+        <svg class="alert-shield" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-1 15.28L11 13l-1 3.28-.14-.14C7.46 14.85 6 12.5 6 9c0-2.5 2-4.5 4.5-5.45V3.5c.67-.22 1.37-.34 2.1-.34s1.43.12 2.1.34v.55c2.5.95 4.5 2.95 4.5 5.45 0 3.5-1.46 5.85-3.86 7.28-.15.15-.35.14-.5.14z" />
+        </svg>
+        <p class="eyebrow">LINKGUARD<span class="dot">·</span>LOCAL WARNING</p>
+      </header>
+
+      <div class="score-row">
+        <div class="score-badge">
+          <svg class="score-triangle" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.07 17.07l-1.69-1.69a1.09 1.09 0 0 0-1.76 0l-1.69 1.69a1.09 1.09 0 0 0 1.76 1.76l1.69-1.69a1.09 1.09 0 0 1 1.76 0l1.69 1.69a1.09 1.09 0 0 0 1.76 0l1.69-1.69a1.09 1.09 0 0 0 0-1.76z" />
+          </svg>
+          <span class="score-value" id="score-value">65</span><span class="score-label" id="score-label">% RISK</span>
+        </div>
+        <p class="score-sub" id="score-sub">Heuristic scan — final destination scored locally.</p>
+      </div>
+
+      <div class="url-section">
+        <div class="url-row">
+          <svg class="url-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h18v2H3V4zm0 2h18v2H3V6zm0 2h18v10H3V8z" />
+            <circle cx="12" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 14v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div class="url-value" id="url-value">https://example[.]com/login</div>
+        </div>
+      </div>
+
+      <div class="signals-section">
+        <p class="signals-title">Triggered Signals</p>
+        <ul class="signals-list" id="signals-list"></ul>
+      </div>
+
+      <footer class="warning-footer">
+        <button class="btn btn-back" id="btn-back">Go Back <span>(Recommended)</span></button>
+        <button class="btn btn-continue" id="btn-continue">Continue Anyway</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const url = params.get('url') || '';
+      const score = parseInt(params.get('score'), 10) || 0;
+      const severity = params.get('severity') || 'Safe';
+      const rulesParam = params.get('rules') || '';
+
+      const card = document.getElementById('warning-card');
+      const scoreValue = document.getElementById('score-value');
+      const scoreLabel = document.getElementById('score-label');
+      const scoreSub = document.getElementById('score-sub');
+      const urlValue = document.getElementById('url-value');
+      const signalsList = document.getElementById('signals-list');
+      const btnBack = document.getElementById('btn-back');
+      const btnContinue = document.getElementById('btn-continue');
+
+      // Severity class
+      card.classList.add('severity-' + severity.toLowerCase());
+      if (severity === 'High' || severity === 'Critical') {
+        scoreLabel.textContent = '% RISK · CRITICAL';
+      } else if (severity === 'Medium' || severity === 'Low') {
+        scoreLabel.textContent = '% RISK · SUSPICIOUS';
+      } else {
+        scoreLabel.textContent = '% RISK';
+      }
+
+      scoreValue.textContent = score;
+      urlValue.textContent = url;
+
+      // Parse triggered rules: "Rule A|Rule B|Rule C"
+      const rules = rulesParam ? rulesParam.split('|').filter(Boolean) : [];
+      signalsList.innerHTML = '';
+      if (rules.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'signal-item';
+        li.innerHTML = '<div class="signal-dot"></div><div><div class="signal-name">No specific signals</div><div class="signal-detail">Link passed local heuristic screening.</div></div><div class="signal-weight">—</div>';
+        signalsList.appendChild(li);
+      } else {
+        rules.forEach(function (ruleName) {
+          const li = document.createElement('li');
+          li.className = 'signal-item';
+          const detailMap = {
+            'Homograph / Punycode (xn--)': 'Domain uses punycode (xn--), possible IDN homograph spoof of a brand',
+            '@ Credential Trick': 'Credentials before @; the browser connects to the host after @',
+            '@ Credential Trick (domain-like userinfo)': 'Userinfo before @ looks like a domain; likely spoofing that domain',
+            'IP-as-Host': 'Host is a raw IP address or numeric IP encoding',
+            'Non-Standard Port': 'Unusual port for the URL scheme',
+            'URL Shortener': 'Shortened link hides the true destination',
+            'High-Abuse TLD': 'TLD is frequently abused',
+            'Excessive Subdomains': 'Too many subdomains detected',
+          };
+          li.innerHTML =
+            '<div class="signal-dot"></div>' +
+            '<div>' +
+            '<div class="signal-name">' + escapeHtml(ruleName) + '</div>' +
+            '<div class="signal-detail">' + escapeHtml(detailMap[ruleName] || '') + '</div>' +
+            '</div>' +
+            '<div class="signal-weight">+pts</div>';
+          signalsList.appendChild(li);
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Navigation handlers
+      btnBack.addEventListener('click', function () {
+        window.history.back();
+      });
+
+      btnContinue.addEventListener('click', function () {
+        let target = url;
+        try {
+          target = target
+            .replace(/hxxps?:\/\//i, 'https://')
+            .replace(/\[\.\]/g, '.')
+            .replace(/\(\.\)/g, '.')
+            .replace(/\{\.\}/g, '.')
+            .replace(/\[:\]/g, ':')
+            .replace(/\s*\.\s*/g, '.');
+        } catch (e) { /* keep as-is */ }
+        window.location.href = target;
+      });
+    })();
+  </script>
+</body>
+</html>

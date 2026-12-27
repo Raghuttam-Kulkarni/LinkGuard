@@ -3,7 +3,7 @@
   "name": "LinkGuard Local",
   "version": "0.1.0",
   "description": "Inspect links and decode QR codes locally in Microsoft Edge and Chrome. Nothing is uploaded to a server.",
-  "permissions": ["contextMenus", "activeTab", "storage", "offscreen"],
+  "permissions": ["contextMenus", "activeTab", "storage", "webNavigation", "offscreen"],
   "host_permissions": [],
   "background": {
     "service_worker": "background.js",
@@ -15,5 +15,12 @@
   },
   "offscreen": {
     "justifications": ["DOM_SCRAPING"]
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
 }

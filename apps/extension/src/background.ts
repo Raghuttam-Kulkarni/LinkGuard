@@ -165,3 +165,30 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
     await openPopup()
   }
 })
+
+// ---------------------------------------------------------------------------
+// Runtime message listener — allow-once navigation from content script
+// ---------------------------------------------------------------------------
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  void handleAllowOnce(message, sender);
+  return false;
+});
+
+async function handleAllowOnce(
+  message: { type?: string; url?: string; openInNewTab?: boolean },
+  sender: chrome.runtime.MessageSender,
+): Promise<void> {
+  if (message?.type !== 'allow-once' || typeof message.url !== 'string') return;
+
+  // Accept only http and https URLs.
+  if (!message.url.startsWith('http://') && !message.url.startsWith('https://')) return;
+
+  if (message.openInNewTab) {
+    // Modifier click / target="_blank": open in a new tab as the user intended.
+    await chrome.tabs.create({ url: message.url, active: true });
+  } else {
+    // Same-tab navigation is handled by the content script via
+    // window.location.href — nothing to do here.
+  }
+}

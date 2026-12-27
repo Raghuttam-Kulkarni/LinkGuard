@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync, existsSync } from 'node:fs'
 /**
  * Copies the static extension files (manifest.json and HTML documents) into
  * the Vite output directory after the bundle is written. The JS entry points
- * (background.js, offscreen.js, popup.js) are produced by Rollup.
+ * (background.js, offscreen.js, popup.js, content.js) are produced by Rollup.
  */
 function copyStaticAssets(): Plugin {
   return {
@@ -18,6 +18,8 @@ function copyStaticAssets(): Plugin {
         { from: resolve(root, 'src/offscreen.html'), to: resolve(outDir, 'offscreen.html') },
         { from: resolve(root, 'src/popup.html'), to: resolve(outDir, 'popup.html') },
         { from: resolve(root, 'src/popup.css'), to: resolve(outDir, 'popup.css') },
+        { from: resolve(root, 'src/warning.html'), to: resolve(outDir, 'warning.html') },
+        { from: resolve(root, 'src/warning.css'), to: resolve(outDir, 'warning.css') },
       ]
       for (const asset of assets) {
         if (!existsSync(asset.from)) continue
@@ -39,6 +41,7 @@ export default defineConfig({
         background: resolve(process.cwd(), 'src/background.ts'),
         offscreen: resolve(process.cwd(), 'src/offscreen.ts'),
         popup: resolve(process.cwd(), 'src/popup.ts'),
+        content: resolve(process.cwd(), 'src/content.ts'),
       },
       output: {
         entryFileNames: '[name].js',
