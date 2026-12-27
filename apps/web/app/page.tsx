@@ -107,11 +107,10 @@ export default function Page() {
                 <div className="flex items-center gap-2"><span className={topRule ? 'text-amber-500' : 'text-emerald-500'} aria-hidden="true">{topRule ? '⚠' : '✓'}</span><p className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100">{topRule ? `${topRule.name} Detected` : 'No high-signal deception detected'}</p>{topRule && <span className="rounded-full bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300">+{topRule.weight} pts</span>}</div>
                 {topRule && <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">{topRule.detail}</p>}
               </div>
+              <div id="rule-breakdown" className="mt-5 scroll-mt-28"><EvidenceCards rules={result.rules} /></div>
             </div>}
           </section>
         </div>
-
-        {result && <div id="rule-breakdown" className="mt-6 scroll-mt-28"><EvidenceCards rules={result.rules} /></div>}
 
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
           <aside className="space-y-4 lg:col-span-4">
