@@ -3,9 +3,19 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'LinkGuard — Local URL Inspector',
-  description:
-    'Inspect URLs and QR codes locally in your browser. Local-only by default, with optional user-triggered hostname-only DNS lookups.',
+  title: 'LinkGuard URL Inspector | LinkGuard Local',
+  description: 'Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.',
+  openGraph: {
+    title: 'LinkGuard URL Inspector | LinkGuard Local',
+    description: 'Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.',
+    siteName: 'LinkGuard Local',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'LinkGuard URL Inspector | LinkGuard Local',
+    description: 'Inspect suspicious, defanged, or obfuscated links and QR codes locally inside your browser.',
+  },
 };
 
 export default function RootLayout({
