@@ -1,6 +1,7 @@
 {
   "buildCommand": "npm run build:core && npm run build --workspace=apps/web",
   "outputDirectory": "apps/web/out",
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",
