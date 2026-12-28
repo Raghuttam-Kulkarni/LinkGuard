@@ -34,10 +34,31 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className="antialiased"
-      >
+      <body className="antialiased">
         {children}
+        <footer className="border-t border-[var(--border)] px-4 py-3 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs leading-none text-slate-500">
+            <div className="flex flex-wrap items-center gap-3 text-slate-400">
+              <span>Built by Raghuttam Kulkarni</span>
+              <span className="mx-0.5">·</span>
+              <span>Local-first, zero-upload</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1 sm:gap-3 text-slate-400">
+              <a
+                href="https://github.com/Raghuttam-Kulkarni/LinkGuard"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-slate-200 transition underline underline-offset-4"
+              >
+                GitHub
+              </a>
+              <span className="mx-1">·</span>
+              <a href="/privacy" className="hover:text-slate-200 transition underline underline-offset-4">
+                Privacy Policy
+              </a>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
