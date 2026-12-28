@@ -107,6 +107,7 @@ export default function Page() {
                 <div className="flex items-center gap-2"><span className={topRule ? 'text-amber-500' : 'text-emerald-500'} aria-hidden="true">{topRule ? '⚠' : '✓'}</span><p className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100">{topRule ? `${topRule.name} Detected` : 'No high-signal deception detected'}</p>{topRule && <span className="rounded-full bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300">+{topRule.weight} pts</span>}</div>
                 {topRule && <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">{topRule.detail}</p>}
               </div>
+              <p className="mt-2 text-[9px] text-slate-500 dark:text-slate-400">Low risk doesn't guarantee a link is safe. When in doubt, don't open it.</p>
             </div>}
           </section>
         </div>

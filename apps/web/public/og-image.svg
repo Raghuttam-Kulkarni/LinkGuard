@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f18"/>
+      <stop offset="100%" stop-color="#0d1320"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="627" fill="url(#grad)"/>
+  <rect x="0" y="0" width="1200" height="627" fill="rgba(15, 19, 32, 0.35)"/>
+  <!-- Shield icon -->
+  <path d="M600 140 L400 220 v100 c0 55 40 105 95 125 55-20 95-70 95-125 v-100 z" fill="#ef4444" opacity="0.15"/>
+  <path d="M600 160 L420 240 v80 c0 45 30 85 70 100 40-15 70-55 70-100 v-80 z" fill="#ffffff" opacity="0.9"/>
+  <!-- Exclamation mark -->
+  <path d="M600 260 L594 272 L606 272 z" fill="#ffffff"/>
+  <circle cx="600" cy="300" r="8" fill="#ffffff"/>
+  <!-- Text -->
+  <text x="600" y="280" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-0.02em">LinkGuard</text>
+  <text x="600" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#94a3b8" text-anchor="middle">Local URL &amp; QR Inspector</text>
+  <!-- PCB trace accents -->
+  <line x1="300" y1="520" x2="340" y2="520" stroke="#8a6c4b" stroke-width="2" opacity="0.3"/>
+  <line x1="340" y1="520" x2="340" y2="480" stroke="#8a6c4b" stroke-width="2" opacity="0.3"/>
+  <line x1="860" y1="520" x2="900" y2="520" stroke="#334155" stroke-width="2" opacity="0.3"/>
+  <line x1="900" y1="520" x2="900" y2="480" stroke="#334155" stroke-width="2" opacity="0.3"/>
+  <circle cx="580" cy="310" r="3" fill="#8a6c4b" opacity="0.4"/>
+</svg>

@@ -10,11 +10,20 @@ export const metadata: Metadata = {
     description: 'Analyze suspicious, defanged, or obfuscated URLs in your browser. URL scans stay local; live DNS lookups are opt-in.',
     siteName: 'LinkGuard Local',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.svg',
+        width: 1200,
+        height: 627,
+        alt: 'LinkGuard Local — Inspect Any Link & QR Code',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Inspect Any Link & QR Code | LinkGuard Local',
     description: 'Analyze suspicious, defanged, or obfuscated URLs in your browser. URL scans stay local; live DNS lookups are opt-in.',
+    images: ['/og-image.svg'],
   },
 };
 
