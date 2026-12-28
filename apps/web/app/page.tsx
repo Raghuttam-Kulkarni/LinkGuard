@@ -40,24 +40,6 @@ function CopyDefangedButton({ value }: { value: string }) {
 export default function Page() {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [dohEnabled, setDohEnabled] = useState(false);
-  const [qrClipboardFile, setQrClipboardFile] = useState<File | null>(null);
-
-  const pasteQrFromClipboard = useCallback(async () => {
-    try {
-      if (!navigator.clipboard?.read) return 'Clipboard image access is unavailable in this browser.';
-      const items = await navigator.clipboard.read();
-      for (const item of items) {
-        const type = item.types.find((candidate) => candidate.startsWith('image/'));
-        if (type) {
-          setQrClipboardFile(new File([await item.getType(type)], 'clipboard-qr-image', { type }));
-          return 'QR image queued for local decoding.';
-        }
-      }
-      return 'No image found in clipboard. Copy a QR image first.';
-    } catch {
-      return 'Clipboard access was denied or unavailable.';
-    }
-  }, []);
 
   const handleScan = useCallback((value: string) => {
     const next = scanURL(value);
@@ -83,7 +65,7 @@ export default function Page() {
               <h1 className="max-w-xl text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[2.55rem]">Inspect Any Link &amp; QR Code.<br /><span className="bg-gradient-to-r from-indigo-500 to-cyan-500 bg-clip-text text-transparent">Done 100% Locally.</span></h1>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">Analyze suspicious, defanged, or obfuscated URLs instantly inside your browser. URL scans stay local; live DNS lookups are opt-in.</p>
             </div>
-            <UrlInput onScan={handleScan} onPasteQr={pasteQrFromClipboard} samples={SAMPLE_LINKS} />
+            <UrlInput onScan={handleScan} samples={SAMPLE_LINKS} />
           </section>
 
           <section id="live-results" className="theme-card relative overflow-hidden rounded-2xl border shadow-sm shadow-black/10 lg:col-span-6" aria-labelledby="live-results-title">
@@ -116,7 +98,7 @@ export default function Page() {
 
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
           <aside className="space-y-4 lg:col-span-4">
-            <div id="qr-scanner" className="scroll-mt-28"><QrDecoder onDecoded={handleScan} pendingFile={qrClipboardFile} /></div>
+            <div id="qr-scanner" className="scroll-mt-28"><QrDecoder onDecoded={handleScan} /></div>
             <RecentScans onReload={handleScan} />
           </aside>
           <section className="theme-card rounded-2xl border p-4 sm:p-5 lg:col-span-8">
